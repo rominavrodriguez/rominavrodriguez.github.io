@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romina Rodriguez · Portfolio</title>
+<meta name="description" content="Romina Rodriguez, Senior Product Designer en banca, fintech y servicios financieros. Buenos Aires, Argentina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: editorial de 12 columnas, base off-white, el color solo vive en cada proyecto. */
+:root{
+  color-scheme: light;
+  /* Color */
+  --bg:#F5F4F0;
+  --surface:#FFFFFF;
+  --surface-2:#EDECE7;
+  --ink:#0E0E10;
+  --ink-2:#4A4A50;
+  --muted:#6B6A70;
+  --line:#DEDCD5;
+  --line-soft:#E8E6E0;
+  /* Semánticos (solo en mockups) */
+  --ok:#16A34A; --warn:#D97706; --info:#2563EB; --err:#E5484D;
+  /* Tipografía */
+  --f-display:"Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Espaciado y forma */
+  --gutter:clamp(16px, 4vw, 48px);
+  --max:1360px;
+  --r-xl:32px; --r-lg:24px; --r-md:16px; --r-sm:10px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-display);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+p{margin:0}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- Cursor ---------- */
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:1.5px solid var(--cursor,var(--ink));background:transparent;pointer-events:none;z-index:300;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s,border-color .25s;display:none;mix-blend-mode:multiply}
+.has-cursor .cursor{display:block}
+.cursor.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:color-mix(in srgb,var(--cursor,var(--ink)) 16%,transparent)}
+.cursor.label::after{content:"Ver";position:absolute;inset:0;display:grid;place-items:center;font:500 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;padding:14px var(--gutter);pointer-events:none}
+.nav-in{pointer-events:auto;max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 10px}
+.mono-mark{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:-.02em;text-decoration:none;flex:none}
+.nav-links{display:flex;gap:2px;margin-left:6px}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;color:var(--ink-2);transition:background .2s,color .2s}
+.nav-links a:hover,.nav-links a[aria-current="true"]{background:var(--surface);color:var(--ink)}
+.nav-sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-ink:hover{background:#2a2a2e}
+.btn svg{width:15px;height:15px}
+.btn-ico{width:38px;padding:0;justify-content:center}
+.filter{position:relative}
+.filter-pop{position:absolute;right:0;top:calc(100% + 10px);width:300px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:0 24px 60px -24px rgba(0,0,0,.25);display:none}
+.filter-pop.open{display:block}
+.filter-pop .mono{color:var(--muted);display:block;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu-btn{display:none}
+@media (max-width:980px){
+  .nav-links,.nav .hide-m{display:none}
+  .menu-btn{display:inline-flex}
+}
+.sheet{position:fixed;inset:0;z-index:150;background:var(--bg);padding:90px var(--gutter) 32px;display:none;flex-direction:column;gap:6px}
+.sheet.open{display:flex}
+.sheet a.big{font-size:44px;font-weight:600;letter-spacing:-.04em;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line)}
+.sheet .row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+
+/* ---------- Ruler (detalle distintivo) ---------- */
+.ruler{position:fixed;left:var(--gutter);bottom:22px;z-index:90;display:flex;align-items:center;gap:12px;color:var(--muted);pointer-events:none}
+.ruler-bar{width:120px;height:9px;position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10px)}
+.ruler-bar i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--sp,0)*100%);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px)}
+.ruler b{color:var(--ink);font-weight:500}
+@media (max-width:980px){.ruler{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:132px 0 8px;position:relative;overflow-x:clip;overflow-y:visible}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(109,74,255,.07),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto auto -30% -10%;width:60vw;height:60vw;max-width:800px;max-height:800px;background:radial-gradient(closest-side,rgba(34,164,93,.06),transparent 70%);pointer-events:none}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.meta-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2)}
+.meta-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent)}
+.hero-name{color:#000;font-size:clamp(38px,10.4vw,158px);font-weight:700;letter-spacing:-.06em;line-height:.9;margin:48px 0 0 -.05em;position:relative;z-index:1;white-space:nowrap}
+.hero-title{display:inline-block;margin-top:clamp(20px,2.6vw,36px);font-size:clamp(20px,2.4vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:#000;position:relative;z-index:1}
+.hero-foot{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:-56px;align-items:end;position:relative;z-index:1}
+.hero-role{grid-column:1/6;color:var(--muted);align-self:end}
+.hero-vp{grid-column:6/11;font-size:clamp(18px,1.6vw,22px);color:var(--ink-2);line-height:1.45;max-width:36ch}
+.scroll-ind{grid-column:11/13;justify-self:end;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted);text-decoration:none}
+.scroll-ind .track{width:24px;height:40px;border:1.5px solid var(--ink);border-radius:999px;position:relative}
+.scroll-ind .track::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;border-radius:3px;background:var(--ink);animation:wheel 1.8s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media (max-width:820px){
+  .hero{padding-top:110px}
+  .hero-foot{grid-template-columns:1fr}
+  .hero-role,.hero-vp,.scroll-ind{grid-column:auto}
+  .hero-foot{margin-top:0}
+  .scroll-ind{display:none}
+}
+
+/* ---------- Transición de sección ---------- */
+.tw{padding:clamp(48px,7vw,96px) 0 clamp(8px,2vw,24px);overflow:hidden}
+.tw-word{display:inline-block;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink)}
+/* Resaltado tipo fibrón: se "pinta" con el scroll */
+.hl{padding:4px 9px;margin-left:-9px;color:var(--ink);background-image:linear-gradient(100deg,rgba(255,238,150,.55) 0,#FFF0A3 5%,#FFEE9C 50%,#FFF0A3 95%,rgba(255,238,150,.55) 100%);background-repeat:no-repeat;background-position:0 50%;background-size:100% 88%;border-radius:.35em .8em .45em .9em / .6em .4em .7em .5em;transition:background-size .9s var(--ease) .1s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.pre-hl{background-size:0% 88%}
+.tw-meta{display:flex;justify-content:space-between;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+
+/* ---------- Sección genérica ---------- */
+section{scroll-margin-top:90px}
+.sec{padding:clamp(40px,6vw,80px) 0}
+.hero + .tw{padding-top:clamp(24px,3vw,40px)}
+.tw + .sec{padding-top:clamp(16px,2vw,28px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head .mono{color:var(--muted)}
+.active-filter{display:flex;align-items:center;gap:8px}
+
+/* ---------- Grilla de proyectos ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.pcard{grid-column:span 6;position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;text-decoration:none;color:inherit;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
+.pcard:nth-child(3n+1){grid-column:span 7}
+.pcard:nth-child(3n+2){grid-column:span 5}
+.pcard:nth-child(3n){grid-column:span 12}
+.pcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a) 50%,var(--line));box-shadow:0 30px 60px -30px color-mix(in srgb,var(--a) 45%,transparent)}
+.pcard[hidden]{display:none}
+.pcard-media{position:relative;height:360px;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,var(--a) 22%,transparent),transparent 60%),linear-gradient(180deg,color-mix(in srgb,var(--a) 9%,var(--surface)),color-mix(in srgb,var(--a) 3%,var(--surface)));display:flex;justify-content:center;align-items:flex-start;padding-top:36px}
+.pcard:nth-child(3n) .pcard-media{height:420px}
+.pcard-media .device{transition:transform .7s var(--ease)}
+.pcard:hover .pcard-media .device{transform:translateY(-10px)}
+.pcard-media:has(img.cover){padding:0}
+.pcard-media img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .8s var(--ease)}
+.pcard:hover .pcard-media img.cover{transform:scale(1.03)}
+@media (max-width:900px){.pcard .pcard-media:has(img.cover){height:auto;aspect-ratio:var(--cr,1600/833)}}
+.pcard-media:has(img.cover) .pcard-num{background:rgba(255,255,255,.85);padding:4px 8px;border-radius:999px;z-index:1}
+.pcard-media:has(img.cover) .pcard-arrow{z-index:1}
+.pcard-num{position:absolute;left:20px;top:18px;color:var(--ink-2)}
+.pcard-arrow{position:absolute;right:18px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.pcard:hover .pcard-arrow{transform:rotate(-45deg);background:var(--ink);color:var(--bg)}
+.pcard-body{padding:22px 24px 24px;display:grid;gap:8px;border-top:1px solid var(--line-soft)}
+.pcard-top{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+.pcard h3{font-size:clamp(24px,2.3vw,32px)}
+.pcard p{color:var(--ink-2);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--a,var(--ink))}
+@media (max-width:900px){
+  .pcard,.pcard:nth-child(3n+1),.pcard:nth-child(3n+2),.pcard:nth-child(3n){grid-column:span 12}
+  .pcard-media,.pcard:nth-child(3n) .pcard-media{height:300px}
+}
+.empty{grid-column:1/-1;padding:40px;border:1px dashed var(--line);border-radius:var(--r-lg);text-align:center;color:var(--muted)}
+
+/* ---------- Mockups (UI simulada en HTML/CSS) ---------- */
+.device{--a:#6D4AFF;font-family:var(--f-display);color:#16161a;flex:none;-webkit-font-smoothing:antialiased}
+.device *{letter-spacing:normal}
+.phone{width:272px;border-radius:40px;background:#0f0f12;padding:9px;box-shadow:0 40px 80px -30px rgba(15,15,20,.45),inset 0 0 0 1.5px #2b2b30}
+.phone .scr{background:#fff;border-radius:32px;overflow:hidden;min-height:540px;position:relative;display:flex;flex-direction:column}
+.m-status{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font-size:12px;font-weight:600}
+.m-status .isl{width:76px;height:22px;border-radius:20px;background:#0f0f12}
+.m-sig{display:flex;gap:2px;align-items:flex-end}.m-sig i{width:3px;background:#16161a;border-radius:1px}.m-sig i:nth-child(1){height:5px}.m-sig i:nth-child(2){height:7px}.m-sig i:nth-child(3){height:9px}
+.m-top{display:flex;align-items:center;gap:10px;padding:10px 18px 8px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#55555c}
+.m-back{font-size:22px;line-height:1;color:#16161a;font-weight:400}
+.m-body{padding:6px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.desktop{width:640px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 40px 80px -30px rgba(15,15,20,.35);overflow:hidden}
+.desktop .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#F4F4F6;border-bottom:1px solid #e7e7ea}
+.desktop .bar i{width:9px;height:9px;border-radius:50%;background:#dcdce0}
+.desktop .bar span{margin-left:10px;flex:1;max-width:260px;height:20px;border-radius:6px;background:#fff;border:1px solid #e7e7ea;font-size:10px;color:#77777e;display:flex;align-items:center;padding:0 8px}
+.desktop .app{display:grid;grid-template-columns:132px 1fr;min-height:380px}
+.desktop .app.nos{grid-template-columns:1fr}
+.desktop aside{border-right:1px solid #eee;padding:14px 10px;display:flex;flex-direction:column;gap:4px;background:#FBFBFC}
+.desktop aside b{font-size:12px;margin:0 6px 10px;display:flex;align-items:center;gap:6px}
+.desktop aside b::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--a)}
+.desktop aside span{font-size:10.5px;padding:6px 8px;border-radius:7px;color:#5b5b62}
+.desktop aside span.on{background:color-mix(in srgb,var(--a) 12%,#fff);color:#16161a;font-weight:600}
+.desktop .main{padding:16px 18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.desktop .main.one{grid-template-columns:1fr;max-width:420px;margin:0 auto;width:100%}
+.desktop .main > .full{grid-column:1/-1}
+.m-h{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.m-h.xl{font-size:24px}
+.m-p{font-size:11px;color:#6a6a72;line-height:1.4}
+.m-step{display:grid;gap:6px;font-size:10px;color:#6a6a72;font-weight:600}
+.m-step i{height:4px;border-radius:4px;background:#ececf0;position:relative;overflow:hidden}
+.m-step i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--a);border-radius:4px}
+.m-field{border:1px solid #e6e6ea;border-radius:10px;padding:7px 10px;display:grid;gap:1px;background:#fff}
+.m-field small{font-size:9px;color:#8a8a92}
+.m-field span{font-size:11.5px;font-weight:500;display:flex;justify-content:space-between;gap:6px}
+.m-field em{font-style:normal;color:var(--a);font-weight:600;font-size:10.5px}
+.m-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ececf0;border-radius:12px;background:#fff}
+.m-row .ic{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--a) 13%,#fff);flex:none;display:grid;place-items:center;color:var(--a);font-size:13px;font-weight:700}
+.m-row .tx{flex:1;min-width:0;display:grid;gap:1px}
+.m-row b{font-size:11.5px;font-weight:600;line-height:1.25}
+.m-row small{font-size:9.5px;color:#7b7b83;line-height:1.3}
+.m-chev{color:#a0a0a8;font-size:16px}
+.m-act{font-size:10px;font-weight:700;color:var(--a)}
+.bdg{font-size:9px;font-weight:600;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.bdg.warn{background:#FEF3C7;color:#92400E}.bdg.info{background:#DBEAFE;color:#1E40AF}.bdg.ok{background:#DCFCE7;color:#166534}.bdg.err{background:#FEE2E2;color:#991B1B}.bdg.neu{background:#F1F1F4;color:#4b4b52}
+.m-btn{height:36px;border-radius:12px;background:var(--a);color:#fff;font-size:11.5px;font-weight:600;display:grid;place-items:center;margin-top:4px}
+.m-btn2{height:36px;border-radius:12px;border:1px solid #dcdce2;font-size:11.5px;font-weight:600;display:grid;place-items:center;color:#2a2a30}
+.m-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:4px}
+.m-btns .m-btn{margin:0}
+.m-kpis{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:6px}
+.m-kpis div{display:grid;gap:1px}
+.m-kpis small{font-size:8.5px;color:#8a8a92}
+.m-kpis b{font-size:14px;font-weight:700;letter-spacing:-.02em}
+.m-card{border:1px solid #ececf0;border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.m-card.tint{background:color-mix(in srgb,var(--a) 6%,#fff);border-color:color-mix(in srgb,var(--a) 18%,#fff)}
+.m-card .t{font-size:10.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.m-bars{display:flex;align-items:flex-end;gap:5px;height:78px;padding-top:4px;border-bottom:1px solid #eee;background:repeating-linear-gradient(0deg,transparent 0 19px,#f2f2f4 19px 20px)}
+.m-bars i{flex:1;height:var(--h);background:color-mix(in srgb,var(--a) 35%,#fff);border-radius:3px 3px 0 0}
+.m-bars i:nth-last-child(2){background:var(--a)}
+.m-prog{display:grid;gap:5px}
+.m-prog .l{display:flex;justify-content:space-between;font-size:9.5px;color:#6a6a72}
+.m-prog .l b{color:#16161a;font-size:10.5px}
+.m-prog i{height:6px;border-radius:6px;background:#eceef2;position:relative;overflow:hidden}
+.m-prog i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--a);border-radius:6px}
+.m-donut{display:flex;align-items:center;gap:12px}
+.m-donut .d{width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--a) 0 var(--v),#eceef2 var(--v) 100%);display:grid;place-items:center;flex:none}
+.m-donut .d::after{content:attr(data-l);width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.m-donut.multi .d{background:conic-gradient(var(--a) 0 32%,#B5179E 32% 50%,#F59E0B 50% 63%,#16A34A 63% 78%,#94A3B8 78% 100%)}
+.m-legend{display:grid;gap:4px;font-size:9.5px;color:#55555c}
+.m-legend span{display:flex;align-items:center;gap:6px}
+.m-legend span::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--c)}
+.m-file{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #ececf0;border-radius:10px;font-size:11px;font-weight:500}
+.m-file::before{content:"PDF";font-size:7.5px;font-weight:700;color:#fff;background:#E5484D;border-radius:4px;padding:3px 4px}
+.m-file span{flex:1}
+.m-file em{font-style:normal;color:var(--ok);font-size:12px}
+.m-avatar{display:flex;align-items:center;gap:10px;padding:4px 0}
+.m-avatar i{width:38px;height:38px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.m-avatar b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.m-table{display:grid;font-size:10px;border:1px solid #ececf0;border-radius:10px;overflow:hidden}
+.m-table div{display:grid;grid-template-columns:.6fr 1.8fr .9fr;gap:6px;padding:7px 10px;border-top:1px solid #f1f1f3;align-items:center}
+.m-table div:first-child{border-top:0;background:#F8F8FA;color:#7b7b83;font-size:9px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.m-chips{display:flex;flex-wrap:wrap;gap:5px}
+.m-chips span{font-size:9.5px;padding:4px 8px;border-radius:999px;background:#F1F1F4;color:#44444b;font-weight:500}
+.m-chips span:first-child{background:#16161a;color:#fff}
+.m-toast{background:#0f1d4a;color:#fff;border-radius:10px;padding:9px 11px;font-size:10px;line-height:1.35;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.m-toast b{display:block;font-size:10.5px;margin-bottom:2px}
+.m-rating{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.m-rating span{height:34px;border-radius:9px;border:1px solid #e6e6ea;font-size:8px;display:grid;place-items:center;text-align:center;color:#6a6a72;line-height:1.1;padding:2px}
+.m-rating span.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,#fff);color:#16161a;font-weight:600}
+.m-health{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.m-health div{border:1px solid #ececf0;border-radius:9px;padding:7px 8px;display:grid;gap:3px;font-size:9px;color:#6a6a72}
+.m-health b{font-size:10.5px;color:#16161a;display:flex;align-items:center;gap:5px}
+.m-health b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.m-tl{display:flex;align-items:center;gap:0;padding:6px 2px}
+.m-tl i{width:10px;height:10px;border-radius:50%;background:var(--a);flex:none}
+.m-tl i.off{background:#fff;border:2px solid #d4d4da}
+.m-tl i.now{box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 25%,transparent)}
+.m-tl s{flex:1;height:2px;background:var(--a)}
+.m-tl s.off{background:#e1e1e6}
+.m-tl-l{display:flex;justify-content:space-between;font-size:8.5px;color:#7b7b83;margin-top:-4px}
+.m-fab{position:absolute;right:16px;bottom:18px;height:40px;padding:0 14px;border-radius:999px;background:var(--a);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 12px 24px -8px color-mix(in srgb,var(--a) 70%,transparent)}
+.m-check{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #ececf0;border-radius:10px;background:#fff}
+.m-check .h{color:#b0b0b8;font-size:12px;letter-spacing:-2px}
+.m-check .b{width:15px;height:15px;border-radius:4px;border:1.5px solid #c9c9d0;flex:none;display:grid;place-items:center;font-size:10px;color:#fff}
+.m-check.on .b{background:var(--a);border-color:var(--a)}
+.m-check div{display:grid;flex:1}
+.m-check b{font-size:11px}
+.m-check small{font-size:9px;color:#7b7b83}
+.m-hello{font-size:22px;font-weight:700;letter-spacing:-.03em;text-align:center;padding:6px 0 2px;color:var(--a)}
+.m-amount{text-align:center;display:grid;gap:2px;padding:6px 0}
+.m-amount small{font-size:9.5px;color:#7b7b83}
+.m-amount b{font-size:24px;font-weight:700;letter-spacing:-.03em}
+.m-merchant{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#F6F7FA}
+.m-merchant i{width:36px;height:36px;border-radius:50%;background:#183B2A;color:#fff;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+.m-merchant div{display:grid;font-size:10px;color:#6a6a72}
+.m-merchant b{font-size:11.5px;color:#16161a}
+.m-sec{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8a92;margin-top:4px}
+.m-tabs{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid #eee;padding:10px 0 4px}
+.m-tabs span{width:22px;height:4px;border-radius:4px;background:#e2e2e6}
+.m-tabs span.on{background:var(--a)}
+.m-seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:10px;background:#F1F1F4;font-size:10px;font-weight:600;text-align:center}
+.m-seg span{padding:6px;border-radius:8px;color:#6a6a72}
+.m-seg span.on{background:#fff;color:#16161a;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.m-sel{border:1.5px solid #e6e6ea;border-radius:12px;padding:10px;display:grid;gap:3px}
+.m-sel.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 5%,#fff)}
+.m-sel b{font-size:11.5px;display:flex;justify-content:space-between}
+.m-sel b::after{content:"";width:13px;height:13px;border-radius:50%;border:1.5px solid #c9c9d0}
+.m-sel.on b::after{border:4px solid var(--a)}
+.m-sel small{font-size:9.5px;color:#6a6a72;line-height:1.35}
+.m-ok{display:grid;place-items:center;gap:8px;text-align:center;padding:14px 0 4px}
+.m-ok i{width:54px;height:54px;border-radius:50%;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:700}
+.dz{zoom:var(--z,1)}
+img.shot{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(20,24,60,.12))}
+.pcard-media img.shot{width:auto;max-width:92%;max-height:none;height:118%;object-fit:contain;object-position:top}
+.pcard-media .dz{--z:.86}
+.pcard-media .dz.dk{--z:.95}
+.pcard:nth-child(3n+2) .pcard-media .dz.dk{--z:.72}
+@media (max-width:900px) and (min-width:701px){.pcard:nth-child(3n+2) .pcard-media .dz.dk{--z:.95}}
+@media (max-width:700px){.pcard:nth-child(3n+2) .pcard-media .dz.dk{--z:.55}}
+@media (max-width:700px){.dz.dk{--z:.52}.pcard-media .dz.dk{--z:.55}.pcard-media .dz{--z:.8}}
+
+/* ---------- AI ---------- */
+.ai{position:relative;border-radius:var(--r-xl);padding:clamp(28px,5vw,64px);background:var(--ink);color:#F5F4F0;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.ai::before{content:"";position:absolute;inset:auto -10% -50% auto;width:620px;height:620px;background:radial-gradient(closest-side,rgba(123,155,255,.35),transparent 70%);pointer-events:none}
+.ai::after{content:"";position:absolute;inset:-40% auto auto -10%;width:520px;height:520px;background:radial-gradient(closest-side,rgba(109,74,255,.28),transparent 70%);pointer-events:none}
+.ai > *{position:relative;z-index:1}
+.ai .mono{color:#B9B7C4;display:flex;align-items:center;gap:10px}
+.ai .mono::before{content:"✦";font-size:14px;color:#fff}
+.ai h2{font-size:clamp(34px,4.6vw,64px);margin-top:18px;letter-spacing:-.045em}
+.ai p{font-size:clamp(17px,1.5vw,20px);color:#D8D6E0;max-width:46ch}
+.ai .chips{margin-top:22px}
+.ai .chip{background:transparent;border-color:#3a3a42;color:#E8E6F0;cursor:default}
+@media (max-width:860px){.ai{grid-template-columns:1fr}}
+
+/* ---------- Sobre mí ---------- */
+.about-h{display:grid;gap:22px;justify-items:start;margin-bottom:28px}
+.pill{width:28px;height:10px;border-radius:999px;background:var(--ink)}
+.about-grid{display:grid;grid-template-columns:6fr 3fr 3fr;gap:clamp(24px,4vw,64px);align-items:start}
+.about-txt{font-size:clamp(18px,1.6vw,22px);line-height:1.6;color:var(--muted);max-width:52ch}
+.about-col h3{color:var(--muted);margin-bottom:16px;font-weight:500}
+.about-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.about-col li{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em;line-height:1.25;color:var(--ink)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr 1fr}.about-txt{grid-column:1/-1}}
+@media (max-width:480px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- Experiencia ---------- */
+.xp{border-top:1px solid var(--ink)}
+.xp-row{display:grid;grid-template-columns:5fr 4fr 3fr;gap:20px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.xp-co{font-size:clamp(26px,3.4vw,48px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.xp-co small{display:block;font-size:14px;letter-spacing:0;font-weight:500;color:var(--muted);margin-top:6px}
+.xp-role{font-size:17px;color:var(--ink-2)}
+.xp-date{justify-self:end;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.xp-row.now .xp-date::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px}
+@media (max-width:760px){.xp-row{grid-template-columns:1fr;gap:6px}.xp-date{justify-self:start}}
+.edu{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:56px}
+.edu .lbl{grid-column:1/4;color:var(--muted)}
+.edu-list{grid-column:4/13;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.edu-item{border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;background:var(--surface);display:grid;gap:6px}
+.edu-item b{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.edu-item span{color:var(--ink-2);font-size:15px}
+.edu-item .mono{color:var(--muted)}
+@media (max-width:820px){.edu .lbl,.edu-list{grid-column:1/-1}.edu-list{grid-template-columns:1fr}}
+
+/* ---------- Contacto ---------- */
+.contact{padding:clamp(56px,8vw,112px) 0 40px;border-top:1px solid var(--line);margin-top:clamp(56px,8vw,100px)}
+.contact h2{font-weight:500;letter-spacing:.12em;line-height:1.4}
+.mail-big{display:block;width:100%;text-align:left;background:none;border:0;padding:0;margin:clamp(24px,4vw,48px) 0 0;cursor:pointer;color:var(--ink);position:relative}
+.mail-big #mailLink{display:block;font-size:clamp(22px,6.4vw,94px);font-weight:400;letter-spacing:-.05em;line-height:1.1;padding-bottom:clamp(8px,1vw,14px);border-bottom:2px solid #C9C7C0;white-space:nowrap;transition:border-color .3s}
+.mail-big:hover #mailLink{border-color:var(--ink)}
+.mail-hint{display:block;margin-top:10px;color:var(--muted);opacity:0;transition:opacity .3s}
+.mail-big:hover .mail-hint,.mail-big:focus-visible .mail-hint{opacity:1}
+.contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:clamp(32px,4vw,56px)}
+.cbtn{display:inline-flex;align-items:center;gap:14px;height:64px;padding:0 30px;border-radius:999px;border:1px solid #CFCDC6;font-size:19px;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--ink);background:transparent;transition:background .25s,color .25s,border-color .25s}
+.cbtn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cbtn svg{width:22px;height:22px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);margin-top:72px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:820px){.mail,.contact-links{grid-column:1/-1}.contact-links{justify-content:flex-start}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);z-index:400}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Case study (modal) ---------- */
+.cs-overlay{position:fixed;inset:0;z-index:250;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;display:none}
+.cs-overlay.open{display:block;animation:csIn .5s var(--ease)}
+@keyframes csIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cs-bar{position:sticky;top:0;z-index:5;padding:14px var(--gutter);display:flex;justify-content:space-between;align-items:center;gap:12px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.cs-bar .mono{color:var(--muted)}
+.cs-bar-r{display:flex;align-items:center;gap:10px}
+.vtog{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.vtog button{border:0;background:none;height:30px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.vtog button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:560px){.cs-bar > .mono{display:none}.cs-bar{justify-content:flex-end}}
+.csv{padding:0 0 80px}
+.csv-head{padding-bottom:clamp(40px,6vw,72px);gap:clamp(56px,8vw,112px)}
+.csv-sheet{width:calc(100% - 2 * var(--gutter));max-width:calc(var(--max) - 2 * var(--gutter));margin:0 auto;background:#fff;container-type:inline-size;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line)}
+.csv-sheet img{display:block;width:100%;height:auto}
+.csv-proc{background:#F7F7FA;padding:clamp(40px,6cqw,96px) clamp(20px,7.3cqw,102px) clamp(24px,3cqw,48px)}
+.csv-proc .st .ico{background:#fff}
+.dol{--u:calc(100cqw / 1400);position:relative;aspect-ratio:1400/220;background:#F8F9FF}
+.dol ul{list-style:none;margin:0;padding:0;position:absolute;inset:0;--u:calc(100cqw / 1400)}
+.dol-c{position:absolute;left:calc(var(--x) * var(--u));top:calc(13 * var(--u));width:calc(249 * var(--u));height:calc(193 * var(--u));box-sizing:border-box;padding:calc(30 * var(--u)) calc(23 * var(--u)) 0;border-radius:calc(22 * var(--u));background:#fff;border:1px solid #E6E6EE;box-shadow:0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(70,72,140,.08);color:#16161a;display:flex;flex-direction:column;cursor:default;transition:background .6s ease,color .6s ease,transform .6s cubic-bezier(.2,.7,.1,1),box-shadow .6s ease,border-color .6s ease}
+.dol-c svg{width:calc(26 * var(--u));height:calc(26 * var(--u));margin-bottom:calc(22 * var(--u))}
+.dol-t{font-size:calc(23 * var(--u));font-weight:700;letter-spacing:-.01em;line-height:1.2;margin-bottom:calc(12 * var(--u))}
+.dol-d{font-size:calc(15 * var(--u));line-height:1.6;font-weight:400}
+.dol-d b{font-weight:700}
+.dol-c.on{background:#4948C8;border-color:#4948C8;color:#fff;transform:scale(1.03);box-shadow:0 calc(16 * var(--u)) calc(36 * var(--u)) rgba(73,72,200,.32)}
+.dol-c:focus-visible{outline:2px solid #4948C8;outline-offset:3px}
+.csv-next{max-width:var(--max);margin:clamp(40px,6vw,80px) auto 0;padding:0 var(--gutter)}
+.cs{--a:#6D4AFF;max-width:var(--max);margin:0 auto;padding:24px var(--gutter) 80px;display:grid;gap:clamp(56px,8vw,112px)}
+.cs-head{border-radius:var(--r-xl);padding:clamp(24px,4vw,56px);background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--a) 30%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--a) 14%,#fff),color-mix(in srgb,var(--a) 6%,#fff));border:1px solid color-mix(in srgb,var(--a) 22%,var(--line));display:grid;gap:22px}
+.cs-head-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-2)}
+.cs-head h1{font-size:clamp(44px,7.4vw,120px);font-weight:700;letter-spacing:-.06em;line-height:.9;max-width:14ch}
+#csTitle:focus{outline:none}
+.cs-head{position:relative}
+/* Zona libre a la derecha del texto: el cohete vuela solo dentro de ella */
+.cs-deco-zone{--w:clamp(70px,7vw,112px);position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;visibility:hidden}
+.cs-deco-zone.ready{visibility:visible}
+.cs-deco{position:absolute;left:0;top:0;width:var(--w);height:auto;will-change:transform}
+
+@media (max-width:820px){.cs-deco-zone{display:none}}
+@media (prefers-reduced-motion:reduce){.cs-deco{animation:none}}
+.cs-head h1.long{font-size:clamp(38px,5.6vw,88px);line-height:.95;max-width:19ch}
+.cs-head p{font-size:clamp(18px,1.7vw,22px);color:var(--ink-2);max-width:56ch}
+.cs-head .tag{border-color:color-mix(in srgb,var(--a) 30%,var(--line));background:rgba(255,255,255,.6)}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);margin-top:-40px}
+.facts div{padding:16px 16px 0 0;display:grid;gap:6px;align-content:start}
+.facts div + div{padding-left:16px;border-left:1px solid var(--line)}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-size:15px;font-weight:500}
+@media (max-width:900px){.facts{grid-template-columns:1fr 1fr}.facts div + div{border-left:0;padding-left:0}.facts div{border-bottom:1px solid var(--line);padding-bottom:14px}}
+.cs-quote{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.cs-quote blockquote{margin:0;font-size:clamp(32px,4.2vw,62px);font-weight:600;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.cs-quote blockquote::before{content:"";display:block;width:56px;height:6px;border-radius:6px;background:var(--a);margin-bottom:28px}
+.stage{border-radius:var(--r-xl);min-height:520px;display:grid;place-items:center;padding:40px 20px;overflow:hidden;background:radial-gradient(80% 70% at 50% 30%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),color-mix(in srgb,var(--a) 6%,var(--surface));border:1px solid var(--line)}
+@media (max-width:900px){.cs-quote{grid-template-columns:1fr}.stage{min-height:0}}
+.blk-h{display:block;margin:0 0 28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-weight:500;line-height:1.5;letter-spacing:.12em}
+.blk-h b{font-weight:700;color:var(--ink)}
+
+.chal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chal-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:12px;align-content:start}
+.chal-c .mono{color:var(--muted);display:flex;gap:8px;align-items:center}
+.chal-c .mono::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--a)}
+.chal-c ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.chal-c li{font-size:16px;color:var(--ink-2);padding-left:16px;position:relative;line-height:1.45}
+.chal-c li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1.5px;background:var(--ink)}
+@media (max-width:900px){.chal{grid-template-columns:1fr}}
+.proc{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.proc::before{content:"";position:absolute;left:28px;right:28px;top:28px;height:1px;background:var(--line)}
+.st{position:relative;display:grid;gap:12px;align-content:start}
+.st .ico{width:56px;height:56px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative;z-index:1}
+.st .ico svg{width:22px;height:22px}
+.st .mono{color:var(--muted)}
+.st b{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.st p{font-size:14.5px;color:var(--ink-2);line-height:1.45}
+.st.key .ico{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 0 0 6px color-mix(in srgb,var(--a) 28%,transparent)}
+.st.key .kbadge{position:absolute;top:-2px;left:64px;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--a) 16%,#fff);border:1px solid color-mix(in srgb,var(--a) 35%,var(--line))}
+@media (max-width:900px){.proc{grid-template-columns:1fr;gap:22px}.proc::before{left:28px;right:auto;top:28px;bottom:28px;width:1px;height:auto}.st{grid-template-columns:56px 1fr;column-gap:16px}.st .ico{grid-row:span 4}.st.key .kbadge{position:static;justify-self:start;grid-column:2}}
+.dec{display:grid;gap:20px}
+.dec-i{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(16px,2.5vw,28px)}
+.dec-i:nth-child(even) .stage{order:2}
+.dec-i .stage{min-height:460px}
+.dec-t{display:grid;gap:14px;padding:8px}
+.dec-t .mono{color:var(--muted)}
+.dec-t h3{font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em}
+.dec-t p{color:var(--ink-2);font-size:17px;max-width:48ch}
+.dec-t .why{border-left:3px solid var(--a);padding:4px 0 4px 14px;color:var(--ink);font-weight:500}
+@media (max-width:900px){.dec-i{grid-template-columns:1fr}.dec-i:nth-child(even) .stage{order:0}.dec-i .stage{min-height:0}}
+.cs-ai{border-radius:var(--r-xl);background:var(--ink);color:#F5F4F0;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1.3fr;gap:32px;position:relative;overflow:hidden}
+.cs-ai::before{content:"";position:absolute;right:-120px;top:-160px;width:480px;height:480px;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 55%,transparent),transparent 70%);opacity:.6}
+.cs-ai > *{position:relative}
+.cs-ai .mono{color:#B9B7C4}
+.cs-ai h2{font-size:clamp(28px,3.4vw,44px);margin-top:14px;letter-spacing:-.04em}
+.cs-ai ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.cs-ai li{display:grid;grid-template-columns:28px 1fr;gap:12px;color:#D8D6E0;font-size:16px;line-height:1.45}
+.cs-ai li::before{content:"✦";color:#fff}
+.cs-ai li b{color:#fff;font-weight:600}
+@media (max-width:820px){.cs-ai{grid-template-columns:1fr}}
+.res{border-radius:var(--r-xl);background:var(--ink);color:#F5F4F0;overflow:hidden;position:relative}
+.res::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 0% 100%,color-mix(in srgb,var(--a) 40%,transparent),transparent 70%);opacity:.55;pointer-events:none}
+.res-top{display:flex;justify-content:space-between;padding:22px clamp(20px,3vw,40px);border-bottom:1px solid #2a2a30;color:#B9B7C4;position:relative;z-index:1}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:1}
+.res-m{padding:clamp(24px,3vw,40px);display:grid;gap:10px;align-content:start}
+.res-m + .res-m{border-left:1px solid #2a2a30}
+.res-m b{font-size:clamp(52px,6.6vw,104px);font-weight:700;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+.res-m span{color:#D8D6E0;font-size:16px;max-width:26ch}
+.res-x{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(20px,3vw,40px) clamp(20px,3vw,32px)}
+.res-x span{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #3a3a42;border-radius:999px;padding:6px 10px;color:#E8E6F0}
+@media (max-width:820px){.res-grid{grid-template-columns:1fr}.res-m + .res-m{border-left:0;border-top:1px solid #2a2a30}}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.learn div{border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:10px;align-content:start}
+.learn .mono{color:var(--muted)}
+.learn b{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.learn p{color:var(--ink-2);font-size:16px}
+@media (max-width:820px){.learn{grid-template-columns:1fr}}
+.next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;text-decoration:none;border-radius:var(--r-xl);padding:clamp(24px,4vw,48px);border:1px solid var(--line);background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--na) 12%,var(--surface)));cursor:pointer;width:100%;text-align:left;transition:border-color .3s}
+.next:hover{border-color:var(--na)}
+.next .mono{color:var(--muted);display:block;margin-bottom:10px}
+.next b{font-size:clamp(32px,5vw,72px);font-weight:700;letter-spacing:-.055em;line-height:.95;display:block}
+.next .arr{font-size:clamp(28px,4vw,56px);font-weight:500;transition:transform .4s var(--ease)}
+.next:hover .arr{transform:translateX(8px)}
+.note{font-size:13px;color:var(--muted);font-family:var(--f-mono);letter-spacing:.04em}
+
+/* ---------- Reveal (visible en reposo; solo anima lo que está fuera de pantalla al cargar) ---------- */
+.pre{opacity:0;transform:translateY(28px)}
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pre{opacity:1;transform:none}
+  .hl{background-size:100% 88%!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <nav class="nav-in" aria-label="Principal">
+    <a class="mono-mark" href="#top" aria-label="Romina Rodriguez, inicio">RR</a>
+    <div class="nav-links">
+      <a href="#trabajo">Trabajos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <span class="nav-sp"></span>
+    <div class="filter hide-m">
+      <button class="btn" id="filterBtn" aria-expanded="false" aria-controls="filterPop">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>
+        <span id="filterLbl">Filtrar</span>
+      </button>
+      <div class="filter-pop" id="filterPop" role="group" aria-label="Filtrar proyectos por categoría">
+        <span class="mono">Filtrar proyectos</span>
+        <div class="chips" data-filter-chips></div>
+      </div>
+    </div>
+    <a class="btn btn-ink hide-m" href="#" data-cv>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13.5h10"/></svg>
+      Descargar CV
+    </a>
+    <a class="btn btn-ico hide-m" href="https://www.linkedin.com/in/rvrodriguez" target="_blank" rel="noopener" aria-label="LinkedIn (se abre en otra pestaña)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"/></svg>
+    </a>
+    <button class="btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menú</button>
+  </nav>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menú">
+  <a class="big" href="#trabajo">Trabajos</a>
+  <a class="big" href="#experiencia">Experiencia</a>
+  <a class="big" href="#sobre-mi">Sobre mí</a>
+  <a class="big" href="#contacto">Contacto</a>
+  <span class="mono" style="color:var(--muted);margin-top:24px">Filtrar proyectos</span>
+  <div class="chips" data-filter-chips></div>
+  <div class="row">
+    <a class="btn btn-ink" href="#" data-cv>Descargar CV</a>
+    <a class="btn" href="https://www.linkedin.com/in/rvrodriguez" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</div>
+
+<div class="ruler mono" aria-hidden="true"><b id="rulerNum">01</b><span class="ruler-bar"><i></i></span><span id="rulerName">Inicio</span></div>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" data-sec="Inicio">
+    <div class="wrap">
+      <div class="meta-chips">
+        <span class="meta-chip mono"><span class="dot" aria-hidden="true"></span>Portfolio</span>
+        <span class="meta-chip mono">Edición 2026</span>
+        <span class="meta-chip mono">Buenos Aires, AR</span>
+      </div>
+      <h1 class="hero-name">Romina Rodriguez</h1>
+      <p class="hero-title">Sr. Product Designer</p>
+      <div class="hero-foot">
+        <a class="scroll-ind" href="#trabajo" aria-label="Ir a Trabajos"><span class="track" aria-hidden="true"></span><span class="mono">Scroll</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSICIÓN: TRABAJO -->
+  <div class="tw" aria-hidden="true"><div class="wrap"><div class="tw-word hl">Trabajos</div></div></div>
+
+  <!-- TRABAJO -->
+  <section class="sec" id="trabajo" data-sec="Trabajos" aria-labelledby="workLbl">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="mono" id="workLbl"><span id="workCount">06</span> Proyectos seleccionados</h2>
+        <div class="active-filter" id="activeFilter"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section class="sec" id="ia" data-sec="IA">
+    <div class="wrap">
+      <div class="ai rv">
+        <div>
+          <span class="mono">AI en mi trabajo</span>
+          <h2>La IA acelera el armado. El criterio sigue siendo mío.</h2>
+        </div>
+        <div>
+          <p>Sumo IA a todo mi proceso: research y síntesis de insights, exploración de ideas, prototipado rápido y escritura de UX writing. Y diseño experiencias que la integran en productos financieros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="sec" id="sobre-mi" data-sec="Sobre mí" aria-labelledby="aboutH">
+    <div class="wrap about">
+      <div class="about-h"><span class="mono" id="aboutH"><span class="tw-word hl">Sobre mí</span></span><span class="pill" aria-hidden="true"></span></div>
+      <div class="about-grid">
+        <p class="about-txt rv">Sr. Product Designer con +9 años en producto digital y +5 en fintech y banca digital. Diseño soluciones intuitivas y escalables, con la métrica a la vista desde el primer boceto. Trabajo con Design Thinking, codo a codo con negocio, producto y desarrollo. Diseñé para ueno bank, Santander, ICBC y el Banco Interamericano de Desarrollo.</p>
+        <div class="about-col rv"><h3 class="mono">Servicios</h3><ul id="services"></ul></div>
+        <div class="about-col rv"><h3 class="mono">Herramientas</h3><ul id="tools"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSICIÓN: EXPERIENCIA -->
+  <div class="tw" aria-hidden="true"><div class="wrap"><div class="tw-word hl">Experiencia</div></div></div>
+
+  <!-- EXPERIENCIA -->
+  <section class="sec" id="experiencia" data-sec="Experiencia" aria-labelledby="xpH">
+    <div class="wrap">
+      <h2 class="sr" id="xpH">Experiencia</h2>
+      <div class="xp" id="xp" role="list"></div>
+      <div class="edu">
+        <h3 class="lbl mono">Formación</h3>
+        <div class="edu-list" id="edu"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto" data-sec="Contacto" aria-labelledby="contactH">
+    <div class="wrap">
+      <div class="about-h"><h2 class="mono" id="contactH"><span class="tw-word hl">¿Diseñamos juntos?</span></h2><span class="pill" aria-hidden="true"></span></div>
+      <button class="mail-big" id="copyMail" type="button" aria-label="Copiar email ro.rodriguezhasur@gmail.com"><span id="mailLink">ro.rodriguezhasur@gmail.com</span><span class="mail-hint mono" aria-hidden="true">Click para copiar</span></button>
+      <div class="contact-links">
+        <a class="cbtn" href="https://www.linkedin.com/in/rvrodriguez" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"/></svg>LinkedIn</a>
+        <a class="cbtn" href="https://www.behance.net/rominarodriguez" target="_blank" rel="noopener" data-behance><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.4 1.5-1.2 1.5-2.3C9.7 7 8.2 6 6 6H1v12h5.2c2.3 0 4.1-1.1 4.1-3.4 0-1.5-.8-2.7-2.1-3.2ZM3.6 8.1h2c.9 0 1.6.3 1.6 1.2s-.6 1.3-1.5 1.3H3.6V8.1Zm2.2 7.8H3.6v-3h2.3c1.1 0 1.8.5 1.8 1.5s-.8 1.5-1.9 1.5ZM15 6.8h5v1.3h-5V6.8Zm2.6 2.8c-2.8 0-4.5 2-4.5 4.4 0 2.6 1.6 4.4 4.5 4.4 2.2 0 3.6-1 4.1-3h-2.3c-.2.6-.9 1-1.8 1-1.2 0-2-.7-2.1-2h6.3c.2-2.7-1.3-4.8-4.2-4.8Zm-2 3.5c.1-1 .8-1.7 1.9-1.7s1.7.7 1.8 1.7h-3.7Z"/></svg>Behance</a>
+        <a class="cbtn" href="#" data-cv>Descargar CV (PDF)</a>
+      </div>
+      <div class="foot mono">
+        <span>© 2026 Romina Rodriguez</span>
+        <span>Buenos Aires, AR · UTC−3</span>
+        <a href="#top" style="text-decoration:none">Volver arriba ↑</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="cs-overlay" id="cs" role="dialog" aria-modal="true" aria-labelledby="csTitle" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN: editá estos valores sin tocar el layout
+   ========================================================= */
+const CONFIG = {
+  email: "ro.rodriguezhasur@gmail.com",
+  linkedin: "https://www.linkedin.com/in/rvrodriguez",
+  behance: "https://www.behance.net/rominarodriguez",
+  cvUrl: "Romina_Rodriguez_CV_Sr_Product_Designer.pdf"   // PDF en la misma carpeta que este index.html
+};
+
+
+const EXPERIENCE = [
+  { company:"itti", note:"ueno bank", role:"Senior Product Designer", dates:"Oct 2025 – Actualidad", now:true },
+  { company:"Qubika", role:"Senior Product Designer", dates:"Sept 2021 – Oct 2025" },
+  { company:"Santander", note:"Santander Tecnología Argentina", role:"Product Designer", dates:"Ene 2021 – Sept 2021" },
+  { company:"ICBC", note:"ICBC Argentina", role:"Product Designer", dates:"Jun 2020 – Ene 2021" },
+  { company:"Freelance", role:"Diseñadora UX/UI", dates:"Jun 2017 – Jun 2020" }
+];
+
+const EDUCATION = [
+  { meta:"Graduada", title:"Diseño gráfico", place:"UBA / FADU" },
+  { meta:"2020", title:"Diseño UX/UI", place:"Digital House" }
+];
+
+const SERVICES = ["UX/UI y Product Design","Design Systems","Prototipado","User research y testing","Integración de IA"];
+const TOOLS = ["Figma","FigJam","Figma Make","Maze","Hotjar","Google Analytics","Claude, ChatGPT y Lovable"];
+
+const STAGES = ["Research","Definición","Diseño","Testing","Lanzamiento"];
+
+/* Mockups: cada pantalla se describe como una lista de ítems.
+   frame: "phone" | "desktop".  Tipos de ítem: h, p, step, field, f2, row, btn, btns, kpis, bars, prog,
+   donut, file, avatar, table, chips, toast, rating, health, tl, fab, check, hello, amount, merchant, sec, card, seg, sel, ok */
+const PROJECTS = [
+  {
+    id:"ueno-empresas",
+    name:"ueno empresas · Apertura de cuenta digital",
+    title:"Digitalizamos el acceso a la banca empresarial en Paraguay",
+    deco:"img/ueno-cohete.webp",
+    cover:{ src:"img/ueno-cover2.webp", alt:"Pantalla de inicio de ueno empresas: Abrí tu cuenta ueno empresas, 100% digital y sin costo de mantenimiento", ratio:"1382/841" },
+    /* Versión 2: el caso se muestra tal cual la lámina de Figma (img/ueno-v2/00..08.webp) */
+    visual:{ path:"img/ueno-v2/", sizes:[["00a",2100,300],{html:"dolores"},["00b",2100,1170],[2100,1800],[2100,1800],[2100,1800],[2100,1800],[2100,1800],[2100,1800],[2100,1800],[2100,1596]],
+      alt:"Caso Apertura de cuenta ueno empresas: dolores detectados, rediseño, testeos con usuarios y resultados del lanzamiento.",
+      text:["01 · Dolores detectados: 10 días para procesar una apertura; imposibilidad de retomar el flujo donde se dejó; dependencia de validaciones manuales; poca información para seguir el estado de la solicitud.",
+            "02 · Manos a la obra: implementamos el design system Guazú con DesignOps; reorganizamos la información; solicitud múltiple; estado de solicitud; guardado automático; firma digital para unipersonales; automatizamos el 90% de las aperturas de cajas de ahorro.",
+            "03 · Testeos con usuarios: el 90% no tuvo claro cómo seguir el estado de la solicitud; el 75% requirió ayuda de un tercero para conseguir la documentación; el 80% consideró que es fácil de usar pero necesitó retomar el proceso. Quick wins: +36%; -24,5% de drop off; encuesta de satisfacción con 4.05 puntos sobre 5.",
+            "04 · Lanzamos y medimos: -91,9% de caídas en el flujo; +20% de onboardings en Q4; +100 horas operativas ahorradas por trimestre; -90% en el tiempo de apertura de unipersonales; -40% en personas jurídicas; 71% corrigió sus documentos al instante. En 2026: validación de documentos, cálculo de facturación anual y segmentación bancaria con GenAI."] },
+    short:"Apertura de cuenta empresas",
+    company:"itti · ueno bank",
+    category:"Onboarding · Banca empresas",
+    accent:"#6D4AFF",
+    tags:["Fintech","B2B","Onboarding","AI"],
+    line:"Abrir la cuenta de tu empresa en un proceso ágil, claro y 100% digital.",
+    summary:"Llevé la apertura de cuentas para empresas de un trámite de 10 días con validaciones manuales a un flujo digital con guardado automático, firma digital y un estado de solicitud que siempre dice qué sigue.",
+    facts:{ Disciplina:"Product Design · UX Research", Plataforma:"Web responsive", Rol:"Senior Product Designer", Equipo:"Producto, Dev, DesignOps, UX Content, Service Design, Data", Año:"2025 – 2026" },
+    quote:"Una empresa no abre una cuenta en un solo momento. Diseñé para que pueda frenar, delegar y retomar.",
+    hero:{ frame:"desktop", url:"empresas.ueno.com.py/apertura", nav:false, cols:1, alt:"Formulario de apertura de cuenta empresa, paso 2 de 5", items:[
+      ["step","Paso 2 de 5","40%"],["h","Ingresá los datos de tu empresa"],["p","Completá todos los campos para que podamos ofrecerte un servicio personalizado."],
+      ["f2",[["Actividad económica","Comercio al por menor"],["Correo electrónico","hola@repuestosfb.com.py"]]],
+      ["f2",[["Dirección","Av. Santa Teresa 1234"],["Ciudad","Asunción"]]],
+      ["field","Local ueno bank de preferencia","Paseo La Galería, Asunción"],
+      ["p","Te asignaremos un ejecutivo comercial del local que elegiste."],
+      ["btns","Atrás","Continuar"] ]},
+    challenge:{
+      problema:["Procesar una apertura llevaba 10 días.","No se podía retomar el flujo donde se había dejado.","La aprobación dependía de validaciones manuales."],
+      contexto:["ueno empresas, Paraguay: unipersonales, EAS y personas jurídicas.","Lanzamiento en paralelo del nuevo design system Guazú, junto a DesignOps.","Usuarios que no son expertos en trámites bancarios."],
+      restricciones:["Requisitos regulatorios de conocimiento del cliente.","Varios firmantes por empresa, todos clientes del banco.","Documentación que depende de terceros: el 75% necesitó ayuda para conseguirla."]
+    },
+    process:{ key:3, notes:[
+      "Partimos de los dolores ya relevados: tiempos, abandono y falta de visibilidad.",
+      "Reorganizamos la información y el orden de la documentación para dar previsibilidad.",
+      "Rediseño sobre Guazú: solicitud múltiple, guardado automático y firma digital.",
+      "Tests de usabilidad online y moderados. El 90% no sabía cómo seguir su solicitud.",
+      "Lanzamos con medición: encuesta de satisfacción, drop-off y tiempos operativos." ]},
+    decisions:[
+      { title:"El estado de la solicitud como centro de la experiencia",
+        text:"Creé una instancia de “Estado de solicitud” con cada requisito, su estado y la próxima acción. Ordené los canales oficiales de contacto en el mismo lugar.",
+        why:"En testeo, el 90% no tuvo claro cómo seguir su solicitud. Renombré “En curso” a “En revisión” y reescribí cada estado para que diga qué falta.",
+        screen:{ frame:"desktop", url:"empresas.ueno.com.py/estado", nav:false, cols:1, alt:"Pantalla de estado de solicitud con requisitos en revisión, pendientes y completados", items:[
+          ["h","Completá los requisitos pendientes para activar tu cuenta"],["p","Mientras revisamos tu solicitud, seguí los pasos que te faltan."],
+          ["row","Ya enviaste los documentos de la empresa","Te avisamos por correo cuando terminemos.","En revisión"],
+          ["row","Aceptá el Contrato único","Firmalo desde tu app de ueno bank.","Pendiente"],
+          ["row","Configuraste usuarios y roles","Podés gestionar más accesos si lo necesitás.","Completado"],
+          ["row","Todos los firmantes son clientes del banco","Completaron su registro en ueno bank.","Completado"] ]}},
+      { title:"Guardar el avance y delegar la carga",
+        text:"Sumé guardado automático del progreso y la solicitud múltiple, para que una misma persona abra cuentas para varias empresas y pueda delegar la carga de documentos.",
+        why:"El 80% dijo que era fácil de usar, pero necesitaba retomar el proceso donde lo dejó. Una apertura empresa no se hace de una sentada.",
+        screen:{ frame:"phone", title:"Apertura de cuenta", alt:"Pantalla de bienvenida con guardado automático del avance", items:[
+          ["sec","ueno empresas"],["h","¡Te damos la bienvenida, Fernando!"],["p","Solicitá tu cuenta en pocos pasos y sin costo. Guardamos tus avances para que retomes cuando quieras."],
+          ["card",[["t","Solicitudes","2 empresas"],["row","Repuestos FB S.A.","Paso 3 de 5 · guardado hace 2 h","Pendiente"],["row","FB Logística EAS","Documentos enviados","En revisión"]],"tint"],
+          ["btn","Continuar solicitud"],["btn2","¿Qué documentos necesito?"] ]}},
+      { title:"Carga documental que dice qué, cómo y dónde",
+        text:"Cada documento indica el formato, el peso máximo y de dónde descargarlo, por ejemplo el Sistema Marangatu para las declaraciones de IVA. La firma digital permite a los unipersonales firmar sin trámites presenciales.",
+        why:"Cuando la validación detecta un error, la persona lo corrige en el momento: el 71% corrigió sus documentos al instante y terminó su registro.",
+        screen:{ frame:"desktop", url:"empresas.ueno.com.py/documentos", nav:false, cols:1, alt:"Paso 3 de 5: carga de declaraciones juradas de IVA en PDF", items:[
+          ["step","Paso 3 de 5","60%"],["h","Subí la documentación de la empresa"],["p","3 últimas declaraciones juradas de IVA. Podés descargarlas desde el Sistema Marangatu."],
+          ["file","IVA_Marzo.pdf"],["file","IVA_Abril.pdf"],["file","IVA_Mayo.pdf"],
+          ["p","Subilas en archivos separados, en formato PDF de hasta 10 MB."],["btns","Atrás","Continuar"] ]}}
+    ],
+    ai:{ title:"IA para validar documentos sin trabajo manual",
+      items:[["Validación de documentos","Diseñé la experiencia de validación automática con IA para unipersonales y EAS."],["Cálculo de facturación anual","La IA lee las declaraciones y calcula la facturación sin carga manual."],["Segmentación bancaria","El resultado alimenta la segmentación para asignar el producto correcto."]] },
+    results:[["-91,9%","de caídas en el flujo de apertura"],["-90%","en el tiempo de apertura de empresas unipersonales"],["+100 h","operativas ahorradas por trimestre"]],
+    extras:["+20% onboardings en Q4","-40% tiempo en personas jurídicas","4.05 / 5 satisfacción","90% de cajas de ahorro automatizadas"],
+    learnings:[["El estado es parte del producto","Lo que pasa después de enviar la solicitud pesa tanto como el formulario."],["El wording también mueve métricas","Cambiar “En curso” por “En revisión” fue un quick win que bajó consultas."],["Medir desde el día uno","La encuesta de satisfacción y el drop-off nos dieron la hoja de ruta de 2026."]]
+  },
+  {
+    id:"perfil-unid",
+    name:"Perfil personal ecosistémico",
+    title:"Un solo lugar para tu identidad digital",
+    /* Versión 2: lámina de Figma tal cual (img/perfil-v2/), con la sección Proceso en vivo después del hero */
+    visual:{ path:"img/perfil-v2/", head:false,
+      sizes:[["00",2100,1170],{html:"proceso"},["01",2100,1800],["02",2100,1800],["03",2100,1800],["04",2100,1800],["05",2100,1800],["06",2100,1800],["07",2100,454]],
+      alt:"Caso Perfil unid: un solo lugar para tu identidad digital. Punto de partida, benchmark, diseño con AI, iteración con usuarios y resultado.",
+      text:["Un solo lugar para tu identidad digital. Rediseñamos el Perfil para que gestionar datos, seguridad y trámites sea simple, encontrable y validado con usuarios. Una arquitectura de información validada con 215 usuarios y pantallas construidas con AI.",
+            "01 · Punto de partida: el Perfil había crecido por acumulación, no por diseño. Información dispersa; nombres confusos (solo el 28% entendía “Empresas conectadas”); trámites escondidos (más de 4 pasos para la Prueba de vida IPS); tres sinónimos en el mismo árbol.",
+            "02 · Benchmark profundo de +25 productos. Aprendimos: quién sos ≠ cómo accedés; estados que guían; datos sensibles con resguardo; trámites en un solo lugar.",
+            "03 · Manos a la obra con AI: variantes de arquitectura exploradas con AI y testeadas con 108 y 107 personas; pantallas con Claude + Figma MCP sobre el design system de ueno bank; estados generados con AI; prototipo en Figma Make.",
+            "La voz de los usuarios fue el disparador para iterar el árbol y el vocabulario: +18,5 pp al elevar los datos personales a primer nivel; Trámites ciudadanos → Trámites personales; Empresas conectadas → Más aplicaciones con unid; un solo concepto: Validación de identidad.",
+            "05 · El resultado: cinco categorías con nombres que se entienden, estados visibles y los trámites a mano. Lo que sigue: métricas del nuevo perfil, un discovery de oportunidades y más features autogestivas."] },
+    short:"Perfil unid",
+    company:"itti · ueno bank",
+    category:"Identidad digital · Arquitectura",
+    accent:"#1E9E5A",
+    tags:["Identidad","Fintech","AI"],
+    line:"Un perfil unificado para tu identidad digital en todas las apps del ecosistema.",
+    summary:"Rediseñamos el Perfil para que gestionar datos, seguridad y trámites sea simple, encontrable y validado con usuarios.\nUna arquitectura de información validada con 215 usuarios y pantallas construidas con AI.",
+    facts:{ Disciplina:"Arquitectura de información · UX Research · UI", Plataforma:"App iOS y Android", Rol:"Product Designer a cargo", Equipo:"UX Content, UX Research", Año:"2026" },
+    quote:"El Perfil había crecido por acumulación, no por diseño. Lo ordené con datos.",
+    hero:{ img:"img/perfil-hero.webp", frame:"phone", title:"Gestionar perfil personal", alt:"Tres pantallas del Perfil unid: Seguridad y accesos, Gestionar perfil personal con sus cinco categorías y Validación de identidad", items:[
+      ["avatar","MP","Marcos Luis Peralta"],
+      ["row","Datos personales",""],["row","Seguridad y accesos","","Pendiente"],["row","Contratos","","Pendiente"],["row","Trámites personales",""],["row","Más aplicaciones con unid",""],
+      ["chips",["ueno bank","muv","APF"]] ]},
+    challenge:{
+      problema:["Información dispersa: datos personales, fiscales y trámites en una misma categoría.","Solo el 28% entendía qué significaba “Empresas conectadas”.","Llegar a la Prueba de vida IPS llevaba más de 4 pasos."],
+      contexto:["unid es el acceso único a ueno, APF y otras apps paraguayas.","Cada nueva funcionalidad sumaba una opción más al menú.","Tres sinónimos convivían en el árbol: verificación, validación e identidad."],
+      restricciones:["Construir sobre el design system de ueno bank, sin componentes sueltos.","Datos sensibles que exigen reautenticación.","Un perfil que sirve a varias apps con necesidades distintas."]
+    },
+    process:{ key:1, notes:[
+      "Benchmark de +25 productos: bancos digitales, apps de gobierno y servicios cotidianos.",
+      "Tree testing con dos variantes de árbol: 108 y 107 personas.",
+      "Pantallas en Figma con Claude + Figma MCP, sobre el design system.",
+      "Iteramos árbol y vocabulario con la voz de los usuarios y UX Content.",
+      "Nuevo Perfil con cinco categorías. Próximo paso: métricas y discovery." ]},
+    decisions:[
+      { title:"Los datos personales, a primer nivel",
+        text:"Llevé “Datos personales” al primer nivel, como en la Variante B, y separé quién sos de cómo accedés: seguridad e identidad viven en su propia categoría.",
+        why:"Fue la única mejora con significancia estadística en el test: +18,5 pp de éxito encontrando los datos personales.",
+        screen:{ frame:"phone", title:"Datos personales", alt:"Pantalla de datos personales con campos editables", items:[
+          ["f2",[["Nombres","Marcos Luis"],["Apellidos","Peralta"]]],["field","País de emisión del documento","Paraguay"],["f2",[["Tipo de documento","Cédula"],["Número","1234567"]]],
+          ["field","Número de celular","+595 981 234 567","Modificar"],["field","Correo electrónico","marcos@mail.com","Modificar"],["p","Para modificar datos clave te pedimos Face ID."] ]}},
+      { title:"Nombres que dicen qué es, no cómo funciona",
+        text:"“Empresas conectadas” pasó a “Más aplicaciones con unid”. “Trámites ciudadanos” pasó a “Trámites personales”, un nombre más cercano para el acta de nacimiento y la Fe de vida IPS.",
+        why:"El vocabulario también es arquitectura: si la gente no reconoce el nombre, no entra a la sección.",
+        screen:{ frame:"phone", title:"Más aplicaciones con unid", alt:"Lista de apps conectadas con unid", items:[
+          ["p","Registrate más rápido: iniciá sesión con tu cédula y la misma contraseña que usás en esta app."],["sec","Ya te registraste"],
+          ["row","ueno bank","El banco paraguayo de todos"],["sec","Disponibles"],["row","muv","Viajes y envíos con tu app 100% local"],["row","APF","Asociación Paraguaya de Fútbol"],["row","umarket","La nueva forma de comprar"] ]}},
+      { title:"Estados visibles y un solo concepto",
+        text:"Unifiqué los tres sinónimos en “Validación de identidad” y agrupé en “Seguridad y accesos” la validación, el ingreso a la app y las personas de confianza.",
+        why:"El badge Pendiente avisa qué falta completar sin tener que entrar a buscarlo. Lo tomé del benchmark: los mejores perfiles usan estados que guían.",
+        screen:{ frame:"phone", title:"Validación de identidad", alt:"Validación de identidad con métodos pendientes y activos", items:[
+          ["h","Tenés verificaciones pendientes"],["p","Configurá todos los métodos para proteger tu cuenta."],["sec","Pendientes"],
+          ["row","Correo electrónico","Te registraste sin correo",null,"Agregar"],["row","Biometría de voz","Protegé tus datos con tu huella de voz",null,"Registrar"],["sec","Activos"],
+          ["row","Selfie y documento","Marcos Luis Peralta","Validado"],["row","Contraseña","••••••••••","Validado"] ]}}
+    ],
+    ai:{ title:"IA como copiloto, de la idea a pantallas testeables",
+      items:[["Exploración de arquitecturas","Generé y comparé alternativas de árbol a partir del benchmark hasta llegar a las dos variantes testeadas."],["Claude + Figma MCP","Armé las pantallas directo en Figma sobre los componentes del design system de ueno bank, sin detachear y listas para iterar."],["Estados con IA","Generé todos los estados (validado, parcial, pendiente) cubriendo casos borde sin rearmar pantalla por pantalla."],["Figma Make","Prototipé una navegación real para alinear al equipo antes de pasar a desarrollo."]] },
+    results:[["215","usuarios validaron la arquitectura en tree testing"],["+18,5 pp","de éxito encontrando datos personales"],["+25","productos analizados en el benchmark"]],
+    extras:["5 categorías claras","3 sinónimos → 1 concepto","Diseño y contenido en paralelo"],
+    learnings:[["Testear dos árboles, no discutir uno","La comparación A/B cortó debates de opinión con datos."],["IA para el armado, criterio para decidir","La IA resolvió lo repetitivo y el equipo se concentró en validar con usuarios."],["UX Content sobre pantallas reales","Iterar etiquetas sobre pantallas construidas, no sobre wireframes, aceleró las decisiones."]]
+  },
+  {
+    id:"cartera-inteligente",
+    name:"Cartera inteligente",
+    short:"Cartera inteligente",
+    company:"BID · Qubika",
+    category:"Data · Reportes",
+    accent:"#5B7FF0",
+    tags:["Data","B2B","Fintech"],
+    line:"Dashboard de control y seguimiento en tiempo real de carteras y proyectos.",
+    summary:"Rediseñé la plataforma de reportes del Banco Interamericano de Desarrollo para monitorear en tiempo real carteras y proyectos. Hoy los informes se entienden, se personalizan y se descargan.",
+    facts:{ Disciplina:"UX Research · Product Design · Design System", Plataforma:"Web desktop", Rol:"Senior Product Designer", Equipo:"2 Product Designers, 3 devs, 1 PM", Año:"4 meses" },
+    quote:"Un reporte no es una tabla más. Es la respuesta a algo que alguien tiene que contestar mañana.",
+    hero:{ frame:"desktop", url:"carterainteligente.iadb.org/can", nav:["Cartera","Proyectos","Informes","Acuerdos"], alt:"Dashboard Cartera CAN con préstamos, montos aprobados y desembolsos", items:[
+      ["card",[["t","Préstamos · Composición"],["kpis",[["Proyectos","136"],["Operaciones","151"],["Antigüedad","4 años"]]]]],
+      ["card",[["t","Montos BID aprobados"],["kpis",[["Original","13.800,8 MM"],["Vigentes","12.315,2 MM"]],2]]],
+      ["card",[["t","Desembolsos acumulados"],["prog","Desembolsado 38%","4.550,3 MM","38%"],["prog","Pendiente","7.319,8 MM","62%"]]],
+      ["card",[["t","Aprobados vs. pipeline"],["kpis",[["Aprobados","341 M"],["Pipeline","374 M"]],2]]],
+      ["card",[["t","Composición de la cartera por división"],["bars",[40,62,35,80,55,90,48,70,38,64,74,52]]],"full"] ]},
+    challenge:{
+      problema:["No encontraban el detalle de información que necesitaban.","No podían personalizar los reportes.","Usaban otros sistemas como fuente principal y desconfiaban de los datos."],
+      contexto:["El BID financia proyectos en 48 países de América Latina y el Caribe.","Usuarios con perfiles muy distintos: analistas, jefes de operaciones, representantes.","Reportes que se comparten y se presentan a otras áreas."],
+      restricciones:["4 meses de punta a punta.","Equipo chico: 2 diseñadores, 3 devs, 1 PM.","Datos financieros densos que no se podían simplificar a costa de precisión."]
+    },
+    process:{ key:0, notes:[
+      "Mapa contextual, evaluación heurística y user flows actuales. 20 entrevistas en profundidad.",
+      "Journey maps as is y to be, user persona, KPIs y priorización MoSCoW.",
+      "Reportes en baja, media y alta, y flujos de creación y descarga.",
+      "Usabilidad con 10 usuarios, 5 perfiles, 2 prototipos y 4 informes.",
+      "Iteramos sobre los hallazgos y entregamos con documentación." ]},
+    decisions:[
+      { title:"Dos tipos de informe, bien nombrados",
+        text:"Definí el “Informe One Pager”, con la visión general de la cartera, y el “Informe extendido”, con los indicadores clave desarrollados. Cada uno responde a un momento distinto.",
+        why:"Las entrevistas mostraron dos usos: dar respuesta rápida a demandas puntuales y planificar a futuro. Un solo reporte no servía a los dos.",
+        screen:{ frame:"desktop", url:"carterainteligente.iadb.org/informes/nuevo", nav:["Cartera","Proyectos","Informes","Acuerdos"], navOn:2, cols:1, alt:"Selección del tipo de informe: One Pager o extendido", items:[
+          ["sec","Crear informe de cartera CAN"],["h","Seleccioná el tipo de informe"],
+          ["sel","Informe One Pager","Visión general de la cartera con la información destacada de los proyectos.",true],
+          ["sel","Informe extendido","La cartera con información desarrollada de indicadores clave.",false],
+          ["btns","Cancelar","Continuar"] ]}},
+      { title:"Elegir qué incluir y en qué orden",
+        text:"Le di al usuario la posibilidad de seleccionar el contenido del informe y arrastrarlo para ordenarlo según sus preferencias.",
+        why:"“No pueden personalizarlos tanto como les gustaría” fue uno de los problemas más repetidos. En el testeo, el jefe de operaciones lo resumió: “se puede elegir qué poner y en qué orden”.",
+        screen:{ frame:"desktop", url:"carterainteligente.iadb.org/informes/personalizar", nav:["Cartera","Proyectos","Informes","Acuerdos"], navOn:2, cols:1, alt:"Personalización del informe con secciones arrastrables", items:[
+          ["toast","¡Nuevo!","Seleccioná qué contenido incluir y arrastralo para ordenarlo."],
+          ["check","Préstamos","Composición y desglose de operaciones",true],["check","Desembolsos","Acumulados y proyecciones del año",true],["check","Monitoreo del desempeño","División / PMR · evolución en los últimos 5 años",true],["check","Cooperaciones técnicas","Montos aprobados y vigentes",false] ]}},
+      { title:"Jerarquía para leer la cartera de un vistazo",
+        text:"Reubiqué secciones y eliminé las que, según el testeo, no sumaban valor. Los indicadores y tablas se descargan en PDF.",
+        why:"El analista de operaciones lo dijo así: “bien presentado, visualmente ordenado, fácil de leer”. Que se entienda rápido era el objetivo.",
+        screen:{ frame:"desktop", url:"carterainteligente.iadb.org/proyecto/rio-reconquista", nav:["Cartera","Proyectos","Informes","Acuerdos"], navOn:1, alt:"Ficha de proyecto con evolución de desembolsos", items:[
+          ["card",[["t","Programa de Saneamiento · Río Reconquista","✓ PMR"],["kpis",[["Aprobación","2014"],["Monto","230 MM"],["Avance","64%"]]]],"full"],
+          ["card",[["t","Evolución de desembolsos"],["bars",[20,28,35,42,50,58,66,72]]]],
+          ["card",[["t","Información financiera"],["prog","Desembolsado","147 MM","64%"],["prog","Comprometido","38 MM","16%"]]] ]}}
+    ],
+    ai:null,
+    results:[["20","personas entrevistadas en 9 perfiles para entender el uso real"],["10","usuarios validaron el flujo de creación y descarga"],["2","tipos de informe definidos, personalizables y descargables en PDF"]],
+    extras:["4 meses de discovery a alta","Workshop de profundización","Design system propio"],
+    learnings:[["Entender antes de proponer","El mapa contextual y la heurística ordenaron qué investigar en las entrevistas."],["Personalizar no es agregar opciones","Elegir y ordenar bloques resolvió más que sumar filtros."],["La confianza también se diseña","Mostrar origen y fecha de los datos ataca la desconfianza en la información."]]
+  },
+  {
+    id:"acta-nacimiento",
+    name:"Certificado de acta de nacimiento",
+    title:"Tu certificado de acta de nacimiento, desde la app de tu banco",
+    cover:{ src:"img/acta-cover3.webp", alt:"Pantalla de Certificado del acta de nacimiento en la app, con la notificación de documento listo y el certificado vigente para descargar", ratio:"911/703" },
+    /* Versión 2: lámina tal cual (img/acta-v2/), con la sección Proceso en vivo después de “Qué queríamos lograr” */
+    visual:{ path:"img/acta-v2/", procBg:"#F7F7F9",
+      sizes:[["00",2100,1270],["01",2100,1270],["02",2100,1269],{html:"proceso"},["03",2100,1800],["04",2100,1800],["05",2100,1800],["06",2100,1800],["07",2100,1800],["08",2100,1800],["09",2100,1800],["10",2100,1800],["11",2100,361]],
+      alt:"Caso Certificado de acta de nacimiento: tu certificado desde la app de tu banco. Desafío, objetivos, flujo en cuatro pasos, estados y errores, decisiones de diseño y próximos pasos.",
+      text:["Tu certificado de acta de nacimiento, desde la app de tu banco. Un flujo para solicitar, pagar y descargar el certificado oficial sin salir de la app, integrado con el Registro del Estado Civil. Rol: UX/UI Designer. Plataforma: web view en app bancaria. Alcance v1: actas propias. Próximo paso: actas de hijos/as.",
+            "El desafío: conseguir el certificado implicaba ir al Registro del Estado Civil, hacer filas y pagar en ventanilla. La oportunidad: llevar el servicio a la app del banco, donde la persona ya está identificada y tiene sus medios de pago.",
+            "Objetivos: evitar filas y demoras; pagar con lo que ya tengo; documento oficial a mano.",
+            "Paso 01: el trámite vive en Perfil › Trámites personales. Paso 02: onboarding la primera vez y confirmación de los datos del Registro. Paso 03: pago con el selector de medio de pago del banco y resumen del monto. Paso 04: el certificado queda en Documentos generados para ver, descargar o compartir, con aviso push si tarda.",
+            "Estados y errores: datos incorrectos, acta no digitalizada, certificado vencido y documento en proceso, cada uno con un mensaje claro y una próxima acción.",
+            "Decisiones: onboarding una sola vez; datos oficiales sin edición; salidas siempre claras; wording que acompaña; comprobante sin ambigüedad; estados del documento. Próximos pasos: sumar las actas de hijos/as."] },
+    short:"Acta de nacimiento",
+    company:"itti · ueno bank",
+    category:"Identidad · GovTech",
+    accent:"#2563EB",
+    tags:["Identidad","Fintech"],
+    line:"Pedir tu certificado desde la app, integrado con el Registro Civil.",
+    summary:"Diseño de un flujo para que las personas soliciten, paguen y descarguen su certificado de acta de nacimiento oficial sin salir de la app, integrado con el Registro del Estado Civil.",
+    facts:{ Disciplina:"Product Design · UX Writing", Plataforma:"App iOS y Android", Rol:"Senior Product Designer", Equipo:"Producto, Dev, UX Content, Registro Civil", Año:"2026" },
+    quote:"Un trámite del Estado puede sentirse como una transferencia: tres pasos y listo.",
+    hero:{ frame:"phone", title:"Trámites personales", alt:"Pantalla de trámites personales con el certificado de acta de nacimiento", items:[
+      ["h","Trámites personales"],["p","Pedí documentos oficiales sin salir de la app."],
+      ["row","Certificado del acta de nacimiento","Registro Civil · llega en minutos",null,"Solicitar"],
+      ["row","Fe de vida IPS","Vigente hasta marzo 2027",null,"Ver estado"],
+      ["card",[["t","Último pedido"],["file","Acta_nacimiento_MLP.pdf"],["p","Firmado digitalmente por el Registro Civil."]],"tint"] ]},
+    challenge:{
+      problema:["Pedir un acta implicaba ir en persona al Registro Civil.","El trámite tenía costos y tiempos poco claros.","El documento llegaba en papel y había que digitalizarlo."],
+      contexto:["El acta es la base de otros trámites: jubilación, escuela, viajes.","Vive dentro de “Trámites personales”, en el Perfil de unid.","Integración con un sistema público que no controlamos."],
+      restricciones:["Validación de identidad fuerte antes de emitir un documento.","Tiempos de respuesta variables del Registro Civil.","Pedidos para uno mismo o para hijos e hijas menores."]
+    },
+    process:{ key:2, notes:[
+      "Relevamos el trámite presencial: filas, pago en ventanilla y documento en papel.",
+      "Tres objetivos: evitar filas, pagar con lo que ya tengo y tener el documento oficial a mano. MVP: acta propia.",
+      "Flujo en 4 pasos: entrada en Trámites personales, confirmación de datos, pago y documento listo para usar.",
+      "Diseñamos cada caso borde: datos incorrectos, acta no digitalizada, certificado vencido y documento en proceso.",
+      "v1 con actas propias. La estructura ya contempla sumar las actas de hijos/as sin rediseñar el flujo." ]},
+    decisions:[
+      { title:"Datos precargados desde la identidad validada",
+        text:"La persona ya validó su identidad en unid, así que precargué sus datos y solo le pido confirmar para quién es el acta.",
+        why:"Cada campo que no hay que escribir es un error menos frente a un registro público.",
+        screen:{ frame:"phone", title:"Certificado de acta", alt:"Confirmación de datos para el certificado", items:[
+          ["step","Paso 1 de 3","33%"],["h","¿Para quién es el acta?"],["seg","Para mí","Para mi hijo/a"],
+          ["field","Nombre completo","Marcos Luis Peralta"],["field","Cédula","1234567"],["field","Fecha de nacimiento","14/05/1991"],["btn","Confirmar datos"] ]}},
+      { title:"Costo y tiempo, antes de pagar",
+        text:"Muestro el arancel del Registro Civil y el tiempo estimado antes de confirmar, y el débito sale de la cuenta ueno con un toque.",
+        why:"La incertidumbre sobre costos era lo que más frenaba el trámite presencial. Si se sabe antes, se decide sin miedo.",
+        screen:{ frame:"phone", title:"Certificado de acta", alt:"Resumen de pago con arancel y tiempo estimado", items:[
+          ["step","Paso 2 de 3","66%"],["h","Revisá y confirmá"],["amount","Arancel Registro Civil","Gs. 30.000"],
+          ["row","Débito de tu caja de ahorro","ueno · •••• 4821"],["row","Tiempo estimado","Unos minutos"],["row","Formato","PDF con firma digital"],["btn","Pagar y solicitar"] ]}},
+      { title:"Un estado que acompaña la espera",
+        text:"Si el Registro Civil demora, la persona ve el estado del pedido y recibe una notificación cuando el certificado está listo, con opción de descargar o compartir.",
+        why:"Reutilicé el aprendizaje del onboarding empresas: el estado es parte del producto.",
+        screen:{ frame:"phone", title:"Certificado de acta", alt:"Confirmación con certificado listo para descargar", items:[
+          ["ok","✓","¡Tu certificado está listo!"],["p","Lo guardamos en Trámites personales. También te lo enviamos por correo."],
+          ["file","Acta_nacimiento_MLP.pdf"],["btn","Descargar"],["btn2","Compartir"] ]}}
+    ],
+    ai:null,
+    results:[["3","pasos para tener el certificado"],["0","visitas al Registro Civil"],["24/7","disponible desde la app"]],
+    extras:["Integración con el Registro Civil","PDF con firma digital"],
+    learnings:[["Diseñar con el sistema del otro","Los estados posibles del Registro Civil definieron el diseño tanto como el usuario."],["El trámite empieza antes del pedido","Mostrar costo y tiempo al inicio bajó la ansiedad del proceso."],["Patrones que viajan","El estado de solicitud del onboarding empresas sirvió acá sin rediseño."]],
+    placeholder:false
+  },
+  {
+    id:"ready-to-play",
+    name:"Ready to Play",
+    short:"Ready to Play",
+    company:"Evergame NFL · Qubika",
+    category:"Operaciones · Real time",
+    accent:"#1F2F99",
+    tags:["B2B","Data","Real time"],
+    line:"Monitoreo, coordinación y resolución de issues en tiempo real para eventos de la NFL.",
+    summary:"Diseñé una plataforma para que la NFL monitoree, coordine y resuelva issues en equipo, en tiempo real. Seguridad, staff médico, cámaras y accesos en un solo lugar, antes y durante cada partido.",
+    facts:{ Disciplina:"UX Research · UX/UI · Design System · UX Strategy", Plataforma:"Web desktop y mobile", Rol:"Senior Product Designer", Equipo:"Qubika para Evergame", Año:"2024 – 2025" },
+    quote:"Antes del kickoff, todo tiene que estar en verde. Diseñé el lugar donde eso se ve.",
+    hero:{ img:"img/nfl-hero.webp", frame:"desktop", url:"app.evergame.com/games/sb-lix", nav:["Overview","Tasks & Issues","GDA","Institutional","Settings"], alt:"Evergame en mobile y desktop: Game Overview con estado de sistemas, milestones e issues del partido", items:[
+      ["card",[["t","System health","Kickoff −02:14"],["health",[["Security","OK","#16A34A"],["Medical","OK","#16A34A"],["Cameras","Warning","#D97706"],["Ticketing","OK","#16A34A"]]]],"full"],
+      ["card",[["t","Milestones"],["tl",4,2,["Gates","Warm-up","Kickoff","Half"]]],"full"],
+      ["card",[["t","Issues abiertos","3"],["table",[["ID","Issue","Criticidad"],["#412","Cámara end zone sin señal","High"],["#409","Acceso puerta C demorado","Med"],["#405","Stock botiquín sector 3","Low"]]]],"full"] ]},
+    challenge:{
+      problema:["Múltiples sistemas internos y externos fragmentados.","Sin visión centralizada de tareas operativas ni stakeholders.","Vulnerabilidad ante errores y poco aprendizaje entre eventos."],
+      contexto:["La liga deportiva más popular de Estados Unidos, con eventos como el Super Bowl.","Tres perfiles: Admin, Lead y GDA (usuarios de campo).","Uso en escritorio y en el estadio, bajo presión."],
+      restricciones:["Tiempo real: el estado cambia minuto a minuto.","Permisos por perfil sin sobrecargar de información.","Base en Untitled UI adaptada al producto."]
+    },
+    process:{ key:1, notes:[
+      "Entrevistas con Leads y GDAs: fricciones invisibles desde el escritorio.",
+      "Estrategia: digitalizar, estandarizar y unificar. Arquitectura modular por perfil.",
+      "User flows clave, design system y UI highlights por módulo.",
+      "Pruebas en condiciones reales de uso en campo.",
+      "Handoff con notas detalladas: estados, reglas y versiones responsive." ]},
+    decisions:[
+      { title:"Una arquitectura modular por perfil",
+        text:"Estructuré la plataforma según el perfil y la fase del evento: Institutional Dashboard, Game Dashboard, GDA Dashboard y Settings. Cada perfil ve solo lo que necesita.",
+        why:"Un Admin, un Lead y un GDA tienen urgencias distintas. Mostrar todo a todos era la forma más rápida de que nadie viera lo importante.",
+        screen:{ img:"img/nfl-overview.webp", frame:"desktop", url:"app.evergame.com/institutional", nav:["Overview","Tasks & Issues","GDA","Institutional","Settings"], navOn:3, alt:"Game Overview en desktop: salud de cada sistema, milestones del partido y tabla de issues", items:[
+          ["card",[["t","Eventos de la semana"],["kpis",[["Partidos","16"],["Sedes","14"],["Tareas","2.318"]]]],"full"],
+          ["card",[["t","Tareas completadas"],["donut","92%","92%"]]],
+          ["card",[["t","Issues por sede"],["bars",[30,52,24,70,40,58,36]]]] ]}},
+      { title:"El GDA Dashboard, pensado para el campo",
+        text:"En mobile simplifiqué la tabla de issues a ID, nombre y criticidad, oculté el mapa de topología y transformé “Report issue” en un botón flotante.",
+        why:"El GDA trabaja de pie, en movimiento y con poco tiempo. Reportar un problema tiene que estar siempre a un toque.",
+        screen:{ img:"img/nfl-gda.webp", frame:"phone", title:"GDA Dashboard", alt:"GDA Dashboard mobile con kick-off, avance de tareas, issues abiertos y botón Report Issue", items:[
+          ["sec","Sector C · Gate 4"],["h","Tus tareas"],
+          ["row","Verificar molinetes","Antes de 16:30","Completado"],["row","Chequeo de radios","Antes de 16:45","Pendiente"],["row","Ronda accesos VIP","Antes de 17:00","Pendiente"],
+          ["sec","Issues"],["row","#409 Acceso puerta C demorado","Asignado a vos","Med"],["fab","+ Report issue"] ]}},
+      { title:"Un lenguaje común para todos los equipos",
+        text:"Estandaricé terminología, categorías y criterios de éxito entre equipos, y los llevé al design system: estados, criticidad y colores semánticos consistentes.",
+        why:"Sin un lenguaje común no hay forma de comparar eventos ni de aprender del anterior.",
+        screen:{ img:"img/nfl-tasks.webp", frame:"desktop", url:"app.evergame.com/tasks", nav:["Overview","Tasks & Issues","GDA","Institutional","Settings"], navOn:1, cols:1, alt:"Tasks & Issues en mobile: detalle de un issue y lista de tareas por milestone", items:[
+          ["chips",["Todas","Security","Medical","Broadcast","Ticketing"]],
+          ["table",[["ID","Tarea","Estado"],["#T-88","Briefing seguridad perímetro","Done"],["#T-91","Revisión DEA en túneles","In progress"],["#T-97","Test feed cámaras 4K","Blocked"],["#T-102","Apertura de gates","To do"]]] ]}}
+    ],
+    ai:null,
+    results:[["1","plataforma que reemplaza sistemas aislados y procesos manuales"],["5","módulos que cubren del planning a la ejecución en estadio"],["3","perfiles con acceso solo a lo que necesitan"]],
+    extras:["Visibilidad en tiempo real","Trazabilidad de issues","Decisiones basadas en datos"],
+    learnings:[["Diseñar para diversos contextos","En campo, las decisiones tienen que ser rápidas y simples. Testear en condiciones reales fue clave."],["El valor de escuchar al usuario","Las entrevistas con Leads y GDAs revelaron fricciones invisibles desde el escritorio."],["Escalar sin perder foco","El diseño modular cubrió muchas necesidades sin volverse difícil de adoptar."]]
+  },
+  {
+    id:"tpago",
+    name:"Pagos simples y seguros",
+    short:"Tpago",
+    company:"Tpago · Bancard · Qubika",
+    category:"Pagos · Fintech",
+    accent:"#0E8FB3",
+    tags:["Fintech","Pagos"],
+    line:"Cobros y pagos desde la app, en cualquier momento y lugar.",
+    summary:"Diseñé la experiencia de Tpago, de Bancard, para pagar desde el celular, la computadora o la tablet. El centro es el link de pago: lo recibís, elegís cómo pagar y listo.",
+    facts:{ Disciplina:"Product Design · UX Writing", Plataforma:"App mobile, web y tablet", Rol:"Senior Product Designer", Equipo:"Qubika para Bancard", Año:"2022 – 2023" },
+    quote:"Pagar tiene que tomar tres pasos. Ni uno más.",
+    hero:{ frame:"phone", title:"Tpago", alt:"Link de pago con comercio, monto y medios de pago", items:[
+      ["hello","¡Hola Juan!"],["merchant","FV","Farmacia Vida","Pedido #2231 · Asunción"],["amount","Total a pagar","Gs. 123.456"],
+      ["sec","¿Cómo querés pagar?"],["row","Mastercard •••• 5768","Tarjeta principal","Principal"],["row","Código QR","Escaneá desde tu banco"],["row","Nueva tarjeta","Crédito o débito"],["btn","Pagar"] ]},
+    challenge:{
+      problema:["Pagar a un comercio requería pasos y apps distintas.","Las personas no tenían una vista clara de sus pagos ni de sus gastos.","Gestionar tarjetas era confuso."],
+      contexto:["Tpago es el producto de pagos de Bancard en Paraguay.","Usuarios registrados y anónimos que reciben un link del comercio.","Uso en mobile, web y tablet."],
+      restricciones:["Seguridad en cada pago sin agregar fricción.","Varios medios de pago: tarjetas, QR, nuevas tarjetas.","Un tono simple y amigable en un contexto de dinero."]
+    },
+    process:{ key:2, notes:[
+      "Relevamiento del flujo de pago actual y sus puntos de abandono.",
+      "Objetivo: una experiencia simple, clara y fácil, que mantenga informado al usuario.",
+      "Home, link de pago, tarjetas y gastos con un tono cercano.",
+      "Validación del flujo de link de pago con usuarios registrados y anónimos.",
+      "Lanzamiento en mobile, web y tablet." ]},
+    decisions:[
+      { title:"Una home que muestra los pagos de un vistazo",
+        text:"Diseñé una home para ver rápido los pagos hechos, filtrarlos por período, medio de pago, monto y estado, y llegar desde ahí a Tarjetas, Gastos y Perfil.",
+        why:"El objetivo era mantener informado al usuario sobre el resultado de sus acciones. La home es esa respuesta.",
+        screen:{ frame:"phone", title:"Tpago", alt:"Home con listado de pagos filtrables", items:[
+          ["h","¡Hola Juan!"],["chips",["Este mes","Tarjeta","Aprobados"]],["sec","Hoy"],
+          ["row","Farmacia Vida","Mastercard •••• 5768","Aprobado"],["row","Supermercado Real","Código QR","Aprobado"],["sec","Ayer"],["row","Combustible Copetrol","Visa •••• 0472","Pendiente"] ]}},
+      { title:"El link de pago, la funcionalidad estrella",
+        text:"Al recibir un link de un comercio, la persona entra como usuaria registrada o anónima, elige el medio de pago y confirma. Cada módulo cuenta qué compra, a quién y cuánto.",
+        why:"Recibir, elegir y pagar: tres pasos. El link también se puede compartir con un tercero para que pague por vos.",
+        screen:{ frame:"phone", title:"Link de pago", alt:"Detalle del link de pago con opción de compartir", items:[
+          ["merchant","FV","Farmacia Vida","Producto: Pedido #2231"],["amount","Monto","Gs. 123.456"],
+          ["sel","Mastercard •••• 5768","Tarjeta principal",true],["sel","Código QR","Escaneá desde tu banco",false],["btn","Pagar"],["btn2","Compartir link"] ]}},
+      { title:"Tarjetas y gastos que ordenan las finanzas",
+        text:"Desde “Tus tarjetas” se agregan, eliminan y eligen la tarjeta principal. En “Gastos”, la información se organiza sola por categoría.",
+        why:"Con un registro claro, la persona puede hacer ajustes y evitar gastos innecesarios sin cargar nada a mano.",
+        screen:{ frame:"phone", title:"Tus gastos", alt:"Gráfico de gastos por categoría", items:[
+          ["seg","Este mes","Mes anterior"],["donut","multi","Gs. 4,0 M"],
+          ["row","Hogar","Gs. 1.280.000"],["row","Compras","Gs. 720.000"],["row","Salud","Gs. 520.000"] ]}}
+    ],
+    ai:null,
+    results:[["3","pasos para pagar: recibir, elegir y confirmar"],["3","dispositivos: mobile, web y tablet"],["24/7","pagos 365 días al año, desde cualquier lugar"]],
+    extras:["Usuarios registrados y anónimos","Link compartible","Gastos por categoría"],
+    learnings:[["El tono también es seguridad","Un lenguaje cercano y claro bajó la desconfianza en un contexto de dinero."],["Un flujo, muchos puntos de entrada","El link de pago tuvo que funcionar igual para quien tiene cuenta y para quien no."],["Informar es parte de pagar","Mostrar el resultado de cada acción evita reintentos y consultas."]]
+  }
+];
+
+/* =========================================================
+   Helpers
+   ========================================================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function badge(t){
+  const k = /pendiente|to do|med|blocked/i.test(t) ? (/blocked/i.test(t)?"err":"warn")
+    : /revisi|in progress|principal/i.test(t) ? "info"
+    : /complet|validad|aprobad|done|ok/i.test(t) ? "ok"
+    : /high/i.test(t) ? "err" : /low/i.test(t) ? "neu" : "neu";
+  return `<span class="bdg ${k}">${esc(t)}</span>`;
+}
+
+/* Renderiza un ítem del DSL de mockups */
+function it(x){
+  const [t,a,b,c,d] = x;
+  switch(t){
+    case "h": return `<div class="m-h">${esc(a)}</div>`;
+    case "p": return `<div class="m-p">${esc(a)}</div>`;
+    case "sec": return `<div class="m-sec">${esc(a)}</div>`;
+    case "t": return `<div class="t"><span>${esc(a)}</span>${b?`<span class="bdg neu">${esc(b)}</span>`:""}</div>`;
+    case "step": return `<div class="m-step"><span>${esc(a)}</span><i style="--w:${b}"></i></div>`;
+    case "field": return `<div class="m-field"><small>${esc(a)}</small><span>${esc(b)}${c?`<em>${esc(c)}</em>`:""}</span></div>`;
+    case "f2": return `<div class="m-2">${a.map(f=>it(["field",...f])).join("")}</div>`;
+    case "row": return `<div class="m-row"><span class="ic">${esc(a[0])}</span><span class="tx"><b>${esc(a)}</b>${b?`<small>${esc(b)}</small>`:""}</span>${c?badge(c):d?`<span class="m-act">${esc(d)}</span>`:`<span class="m-chev">›</span>`}</div>`;
+    case "btn": return `<div class="m-btn">${esc(a)}</div>`;
+    case "btn2": return `<div class="m-btn2">${esc(a)}</div>`;
+    case "btns": return `<div class="m-btns"><div class="m-btn2">${esc(a)}</div><div class="m-btn">${esc(b)}</div></div>`;
+    case "kpis": return `<div class="m-kpis" style="--n:${b||a.length}">${a.map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join("")}</div>`;
+    case "bars": return `<div class="m-bars">${a.map(v=>`<i style="--h:${v}%"></i>`).join("")}</div>`;
+    case "prog": return `<div class="m-prog"><div class="l"><span>${esc(a)}</span><b>${esc(b)}</b></div><i style="--w:${c}"></i></div>`;
+    case "donut": return a==="multi"
+      ? `<div class="m-donut multi"><span class="d" data-l="${esc(b)}"></span><span class="m-legend"><span style="--c:var(--a)">Hogar</span><span style="--c:#B5179E">Compras</span><span style="--c:#F59E0B">Salud</span><span style="--c:#16A34A">Servicios</span><span style="--c:#94A3B8">Otros</span></span></div>`
+      : `<div class="m-donut"><span class="d" style="--v:${a}" data-l="${esc(b)}"></span><span class="m-legend"><span style="--c:var(--a)">Completadas</span><span style="--c:#eceef2">Pendientes</span></span></div>`;
+    case "file": return `<div class="m-file"><span>${esc(a)}</span><em>✓</em></div>`;
+    case "avatar": return `<div class="m-avatar"><i>${esc(a)}</i><b>${esc(b)}</b></div>`;
+    case "table": return `<div class="m-table">${a.map(r=>`<div>${r.map((cell,i)=>i===r.length-1&&r!==a[0]?`<span>${badge(cell)}</span>`:`<span>${esc(cell)}</span>`).join("")}</div>`).join("")}</div>`;
+    case "chips": return `<div class="m-chips">${a.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`;
+    case "toast": return `<div class="m-toast"><b>${esc(a)}</b>${esc(b)}</div>`;
+    case "rating": return `<div class="m-rating">${["Muy difícil","Difícil","Ni fácil ni difícil","Fácil","Muy fácil"].map((l,i)=>`<span class="${i===a?"on":""}">${l}</span>`).join("")}</div>`;
+    case "health": return `<div class="m-health">${a.map(([n,s,col])=>`<div style="--c:${col}"><b>${esc(n)}</b>${esc(s)}</div>`).join("")}</div>`;
+    case "tl": { let h='<div class="m-tl">'; for(let i=0;i<a;i++){ h+=`<i class="${i>b?"off":""} ${i===b?"now":""}"></i>`; if(i<a-1) h+=`<s class="${i>=b?"off":""}"></s>`; } return h+`</div><div class="m-tl-l">${c.map(l=>`<span>${esc(l)}</span>`).join("")}</div>`; }
+    case "fab": return `<div class="m-fab">${esc(a)}</div>`;
+    case "check": return `<div class="m-check ${c?"on":""}"><span class="h">⋮⋮</span><span class="b">${c?"✓":""}</span><div><b>${esc(a)}</b><small>${esc(b)}</small></div></div>`;
+    case "hello": return `<div class="m-hello">${esc(a)}</div>`;
+    case "amount": return `<div class="m-amount"><small>${esc(a)}</small><b>${esc(b)}</b></div>`;
+    case "merchant": return `<div class="m-merchant"><i>${esc(a)}</i><div><b>${esc(b)}</b>${esc(c)}</div></div>`;
+    case "seg": return `<div class="m-seg"><span class="on">${esc(a)}</span><span>${esc(b)}</span></div>`;
+    case "sel": return `<div class="m-sel ${c?"on":""}"><b>${esc(a)}</b><small>${esc(b)}</small></div>`;
+    case "ok": return `<div class="m-ok"><i>${esc(a)}</i><div class="m-h">${esc(b)}</div></div>`;
+    case "card": return `<div class="m-card ${b||""}">${a.map(it).join("")}</div>`;
+    default: return "";
+  }
+}
+
+function media(s, accent){
+  return s.img ? `<img class="shot" src="${esc(s.img)}" alt="${esc(s.alt)}" loading="lazy" decoding="async">` : screen(s, accent);
+}
+function screen(s, accent){
+  const body = s.items.map(x => {
+    const html = it(x);
+    return (x[0]==="card" && x[2]==="full") ? html.replace('class="m-card full"','class="m-card full"') : html;
+  }).join("");
+  if(s.frame === "desktop"){
+    const nav = Array.isArray(s.nav) ? `<aside><b>${esc(s.url.split("/")[0].split(".")[1]||"App")}</b>${s.nav.map((n,i)=>`<span class="${i===(s.navOn||0)?"on":""}">${esc(n)}</span>`).join("")}</aside>` : "";
+    return `<div class="dz dk"><div class="device desktop" style="--a:${accent}" role="img" aria-label="${esc(s.alt)}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(s.url)}</span></div><div class="app ${nav?"":"nos"}" aria-hidden="true">${nav}<div class="main ${s.cols===1?"one":""}">${body}</div></div></div></div>`;
+  }
+  return `<div class="dz"><div class="device phone" style="--a:${accent}" role="img" aria-label="${esc(s.alt)}"><div class="scr" aria-hidden="true"><div class="m-status"><span>12:30</span><span class="isl"></span><span class="m-sig"><i></i><i></i><i></i></span></div><div class="m-top"><span class="m-back">‹</span><span>${esc(s.title||"")}</span></div><div class="m-body">${body}</div><div class="m-tabs"><span class="on"></span><span></span><span></span><span></span></div></div></div></div>`;
+}
+
+const ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 20 1-5L16 4l4 4L9 19l-5 1Z"/><path d="m13.5 6.5 4 4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="m15.5 10 1.8 1.8L21 8"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
+];
+
+/* =========================================================
+   Grilla de proyectos + filtro
+   ========================================================= */
+const grid = $("#grid");
+const ALL = "Todos";
+let currentFilter = ALL;
+const total = PROJECTS.length;
+
+grid.innerHTML = PROJECTS.map((p,i)=>`
+  <a class="pcard rv" href="#${p.id}" data-id="${p.id}" style="--a:${p.accent}" data-tags="${p.tags.join("|")}" aria-label="${esc(p.name)}, ${esc(p.company)}. Ver case study">
+    <div class="pcard-media" ${p.cover&&p.cover.ratio?`style="--cr:${p.cover.ratio}"`:""}>
+      <span class="pcard-num mono">${pad(i+1)} / ${pad(total)}</span>
+      <span class="pcard-arrow" aria-hidden="true">→</span>
+      ${p.cover ? `<img class="cover" src="${esc(p.cover.src)}" alt="${esc(p.cover.alt)}" decoding="async">` : media(p.hero, p.accent)}
+    </div>
+    <div class="pcard-body">
+      <div class="pcard-top mono"><span>${esc(p.company)}</span><span>${esc(p.facts.Año)}</span></div>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.line)}</p>
+      <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    </div>
+  </a>`).join("");
+
+const allTags = [ALL, ...new Set(PROJECTS.flatMap(p=>p.tags))];
+$$("[data-filter-chips]").forEach(box=>{
+  box.innerHTML = allTags.map(t=>`<button class="chip" type="button" data-f="${esc(t)}" aria-pressed="${t===ALL}">${esc(t)}</button>`).join("");
+});
+
+function applyFilter(f, scroll){
+  currentFilter = f;
+  let n = 0;
+  $$(".pcard", grid).forEach(c=>{
+    const show = f===ALL || c.dataset.tags.split("|").includes(f);
+    c.hidden = !show; if(show) n++;
+  });
+  $("#workCount").textContent = pad(n);
+  $$(".chip[data-f]").forEach(c=>c.setAttribute("aria-pressed", String(c.dataset.f===f)));
+  $("#filterLbl").textContent = f===ALL ? "Filtrar" : f;
+  $("#activeFilter").innerHTML = f===ALL ? "" : `<span class="mono" style="color:var(--muted)">Filtro</span><button class="chip" type="button" aria-pressed="true" data-clear>${esc(f)} ✕</button>`;
+  if(scroll) document.getElementById("trabajo").scrollIntoView({behavior: reduceMotion?"auto":"smooth"});
+}
+document.addEventListener("click", e=>{
+  const chip = e.target.closest(".chip[data-f]");
+  if(chip){ applyFilter(chip.dataset.f, true); closePop(); closeSheet(); return; }
+  if(e.target.closest("[data-clear]")) applyFilter(ALL, false);
+});
+
+/* Popover del filtro */
+const fBtn = $("#filterBtn"), fPop = $("#filterPop");
+function closePop(){ fPop.classList.remove("open"); fBtn.setAttribute("aria-expanded","false"); }
+fBtn.addEventListener("click", e=>{ e.stopPropagation(); const o = !fPop.classList.contains("open"); fPop.classList.toggle("open", o); fBtn.setAttribute("aria-expanded", String(o)); if(o) $(".chip", fPop).focus(); });
+document.addEventListener("click", e=>{ if(!e.target.closest(".filter")) closePop(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && fPop.classList.contains("open")){ closePop(); fBtn.focus(); } });
+
+/* Menú mobile */
+const sheet = $("#sheet"), menuBtn = $("#menuBtn");
+function closeSheet(){ sheet.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.textContent="Menú"; document.body.style.overflow=""; }
+menuBtn.addEventListener("click", ()=>{ const o=!sheet.classList.contains("open"); sheet.classList.toggle("open",o); menuBtn.setAttribute("aria-expanded",String(o)); menuBtn.textContent=o?"Cerrar":"Menú"; document.body.style.overflow=o?"hidden":""; });
+$$("a", sheet).forEach(a=>a.addEventListener("click", closeSheet));
+
+/* =========================================================
+   Secciones de contenido
+   ========================================================= */
+$("#xp").innerHTML = EXPERIENCE.map(x=>`
+  <div class="xp-row rv ${x.now?"now":""}" role="listitem">
+    <div class="xp-co">${esc(x.company)}${x.note?`<small>${esc(x.note)}</small>`:""}</div>
+    <div class="xp-role">${esc(x.role)}</div>
+    <div class="xp-date mono">${esc(x.dates)}</div>
+  </div>`).join("");
+$("#services").innerHTML = SERVICES.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#tools").innerHTML = TOOLS.map(x=>`<li>${esc(x)}</li>`).join("");
+$("#edu").innerHTML = EDUCATION.map(e=>`<div class="edu-item rv"><span class="mono">${esc(e.meta)}</span><b>${esc(e.title)}</b><span>${esc(e.place)}</span></div>`).join("");
+
+/* Links configurables */
+$$("[data-behance]").forEach(a=>a.href = CONFIG.behance);
+/* CV: si el PDF está publicado junto al sitio se descarga; si no (p. ej. vista previa en claude.ai), se pide por mail */
+function cvFallback(a){ a.addEventListener("click", e=>{ e.preventDefault(); closeSheet(); toast("El CV llega por mail: escribime y te lo envío"); document.getElementById("contacto").scrollIntoView({behavior: reduceMotion?"auto":"smooth"}); }); }
+function cvReady(a){ a.href = CONFIG.cvUrl; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("download", ""); }
+if(CONFIG.cvUrl){
+  fetch(CONFIG.cvUrl, {method:"HEAD"}).then(r=>{ $$("[data-cv]").forEach(r.ok ? cvReady : cvFallback); }).catch(()=>{ $$("[data-cv]").forEach(cvFallback); });
+} else $$("[data-cv]").forEach(cvFallback);
+
+/* Copiar email */
+const toastEl = $("#toast"); let tT;
+function toast(m){ toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(tT); tT = setTimeout(()=>toastEl.classList.remove("show"), 2600); }
+$("#copyMail").addEventListener("click", async ()=>{
+  try { await navigator.clipboard.writeText(CONFIG.email); toast("Email copiado"); }
+  catch { const r=document.createRange(); r.selectNodeContents($("#mailLink")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Seleccioné el email: copialo con Ctrl/⌘ + C"); }
+});
+
+/* =========================================================
+   Case study (modal con foco atrapado + hash)
+   ========================================================= */
+const cs = $("#cs"); let lastFocus = null;
+
+let csMode = "visual";
+/* Bloques vivos dentro de la lámina (posiciones en px de una lámina de 1400 de ancho) */
+const ICO = {
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.2" r=".6" fill="currentColor"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.8 18.2c1.2-1.9 3-2.9 5.2-2.9s4 1 5.2 2.9"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+};
+const VISUAL_BLOCKS = {
+  proceso: p => `<section class="csv-proc" aria-labelledby="h-proc" style="${p.visual&&p.visual.procBg?`background:${p.visual.procBg}`:""}">
+      <h2 class="blk-h mono" id="h-proc">Proceso · <b>¿Cómo lo trabajé?</b></h2>
+      <ol class="proc" style="list-style:none;margin:0;padding:0">
+        ${STAGES.map((st,k)=>`<li class="st ${k===p.process.key?"key":""}"><span class="ico">${ICONS[k]}</span>${k===p.process.key?`<span class="kbadge">Etapa clave</span>`:""}<span class="mono">${pad(k+1)}</span><b>${st}</b><p>${esc(p.process.notes[k])}</p></li>`).join("")}
+      </ol>
+    </section>`,
+  dolores: () => `<div class="dol" data-cycle><ul>${[
+      ["clock","10 días","para procesar <b>una apertura</b>."],
+      ["alert","Imposibilidad","de retomar el flujo <b>donde se dejó.</b>"],
+      ["user","Dependencia","de <b>validaciones manuales.</b>"],
+      ["pin","Poca info","para <b>seguir el estado</b> de la solicitud."]
+    ].map(([i,t,d],k)=>`<li class="dol-c" tabindex="0" style="--x:${[102,418,734,1050][k]}">${ICO[i]}<b class="dol-t">${t}</b><span class="dol-d">${d}</span></li>`).join("")}</ul></div>`
+};
+let cycleTimer = null;
+/* Ubica la zona de vuelo del cohete en el espacio libre a la derecha del texto del header */
+function placeDeco(){
+  const zone = $(".cs-deco-zone", cs); if(!zone) return;
+  const head = zone.parentElement, hr = head.getBoundingClientRect();
+  let maxR = 0;
+  $$("h1, :scope > p, .tags", head).forEach(e=>{ const rg=document.createRange(); rg.selectNodeContents(e); [...rg.getClientRects()].forEach(r=>{ maxR=Math.max(maxR,r.right); }); });
+  const top = $(".cs-head-top", head).getBoundingClientRect().bottom - hr.top + 16;
+  const w = $(".cs-deco", zone).getBoundingClientRect().width || 100;
+  const left = maxR - hr.left + 32, right = 32 + w;            // el cohete se ubica por su borde izquierdo
+  const free = hr.width - left - right;
+  zone.style.cssText = `left:${left}px;right:${right}px;top:${top}px;bottom:${24 + w*1.35}px`;
+  zone.classList.toggle("ready", free > w*0.6);
+}
+addEventListener("resize", ()=>requestAnimationFrame(placeDeco));
+/* Vuelo del cohete: curva de Lissajous (sin esquinas) y el cohete gira según hacia dónde avanza */
+let flyRaf = 0;
+function flyRocket(){
+  cancelAnimationFrame(flyRaf);
+  const zone = $(".cs-deco-zone", cs), img = zone && $(".cs-deco", zone);
+  if(!img) return;
+  if(reduceMotion){ img.style.transform = "translate(10px, 40px)"; return; }
+  const TX = 13000, TY = 8200;                 // períodos distintos: el recorrido varía sin repetirse en seco
+  let ang = null, t0 = performance.now();
+  const pos = t => [ (1 - Math.cos(2*Math.PI*t/TX))/2, (1 + Math.sin(2*Math.PI*t/TY))/2 ];
+  const step = now => {
+    if(!document.body.contains(img)) return;
+    const W = zone.clientWidth, H = zone.clientHeight, t = now - t0;
+    const [px,py] = pos(t), [qx,qy] = pos(t + 120);
+    const pad = img.offsetWidth*0.3, w2 = Math.max(0, W-2*pad), h2 = Math.max(0, H-2*pad);
+    const x = pad + px*w2, y = pad + py*h2, dx = (qx-px)*w2, dy = (qy-py)*h2;
+    const target = Math.atan2(dy, dx)*180/Math.PI + 45;   // la ilustración apunta arriba-derecha
+    if(ang === null) ang = target;
+    let d = ((target - ang + 540) % 360) - 180; ang += d*0.08; // giro suavizado
+    img.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`;
+    flyRaf = requestAnimationFrame(step);
+  };
+  flyRaf = requestAnimationFrame(step);
+}
+function startCycle(){
+  clearInterval(cycleTimer);
+  const box = $("[data-cycle]", cs); if(!box) return;
+  const cards = $$(".dol-c", box); let i = 0, paused = false;
+  const set = k => cards.forEach((c,j)=>c.classList.toggle("on", j===k));
+  box.addEventListener("mouseenter", ()=>{ paused = true; });
+  box.addEventListener("mouseleave", ()=>{ paused = false; });
+  box.addEventListener("focusin", ()=>{ paused = true; });
+  box.addEventListener("focusout", ()=>{ paused = false; });
+  cards.forEach((c,j)=>{ c.addEventListener("mouseenter", ()=>{ i=j; set(j); }); c.addEventListener("focus", ()=>{ i=j; set(j); }); });
+  if(reduceMotion) return;
+  set(0);
+  cycleTimer = setInterval(()=>{ if(paused || !document.body.contains(box)) return; i = (i+1) % cards.length; set(i); }, 2400);
+}
+function nextBtn(next){
+  return `<button class="next" type="button" data-next="${next.id}" style="--na:${next.accent}">
+      <span><span class="mono">Siguiente proyecto · ${esc(next.company)}</span><b>${esc(next.name)}</b></span>
+      <span class="arr" aria-hidden="true">→</span>
+    </button>`;
+}
+function csBar(i,p){
+  return `<div class="cs-bar">
+    <span class="mono">${pad(i+1)} / ${pad(total)} · ${esc(p.short)}</span>
+    <span class="cs-bar-r"><button class="btn" type="button" data-close aria-label="Cerrar case study">Cerrar <span aria-hidden="true">✕</span></button></span>
+  </div>`;
+}
+function csHead(i,p,noFacts){
+  return `<header class="cs-head">${p.deco?`<span class="cs-deco-zone" aria-hidden="true"><img class="cs-deco" src="${esc(p.deco)}" alt=""></span>`:""}
+      <div class="cs-head-top mono"><span>${esc(p.category)} · ${esc(p.company)}</span><span>${pad(i+1)} / ${pad(total)}</span></div>
+      <h1 id="csTitle" tabindex="-1" class="${(p.title||p.name).length>40?"long":""}">${esc(p.title||p.name)}</h1>
+      <p>${esc(p.summary).replace(/\n/g,"<br>")}</p>
+      <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+      ${p.placeholder?`<p class="note">Contenido de muestra: reemplazar con datos reales del proyecto.</p>`:""}
+    </header>
+    ${noFacts?"":`<dl class="facts">${Object.entries(p.facts).map(([k,v])=>`<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`}`;
+}
+function renderCase(i){
+  const p = PROJECTS[i], next = PROJECTS[(i+1)%PROJECTS.length];
+  const ch = p.challenge;
+  if(p.visual && csMode==="visual"){
+    const v = p.visual;
+    cs.innerHTML = `${csBar(i,p)}
+    <article class="csv" style="--a:${p.accent}">
+      ${v.head===false ? `<h1 id="csTitle" tabindex="-1" class="sr">${esc(p.title||p.name)}</h1>` : `<div class="cs csv-head">${csHead(i,p,true)}</div>`}
+      <div class="csv-sheet">${(()=>{ let n=0; return v.sizes.map((it,k)=>{
+        if(it.html) return VISUAL_BLOCKS[it.html](p);
+        const [name,w,h] = it.length===3 ? it : [pad(n),...it];
+        if(it.length!==3) n++; else n = Math.max(n, 1);
+        return `<img src="${v.path}${name}.webp" width="${w}" height="${h}" alt="${k===0?esc(v.alt):""}" ${k>3?'loading="lazy"':''} decoding="async">`;
+      }).join(""); })()}</div>
+      <div class="sr">${v.text.map(t=>`<p>${esc(t)}</p>`).join("")}</div>
+      <div class="csv-next">${nextBtn(next)}</div>
+    </article>`;
+    startCycle();
+    requestAnimationFrame(()=>{ placeDeco(); flyRocket(); });
+    return;
+  }
+  cs.innerHTML = `${csBar(i,p)}
+  <article class="cs" style="--a:${p.accent}">
+    ${csHead(i,p)}
+
+    <section class="cs-quote" aria-label="Idea central">
+      <blockquote>${esc(p.quote)}</blockquote>
+      <div class="stage">${media(p.hero, p.accent)}</div>
+    </section>
+
+    <section aria-labelledby="h-chal">
+      <h2 class="blk-h mono" id="h-chal">01 · El desafío · <b>¿Qué había que resolver?</b></h2>
+      <div class="chal">
+        ${[["Problema",ch.problema],["Contexto",ch.contexto],["Restricciones",ch.restricciones]].map(([t,l])=>`<div class="chal-c"><span class="mono">${t}</span><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
+      </div>
+    </section>
+
+    <section aria-labelledby="h-proc">
+      <h2 class="blk-h mono" id="h-proc">02 · Proceso · <b>¿Cómo lo trabajé?</b></h2>
+      <ol class="proc" style="list-style:none;margin:0;padding:0">
+        ${STAGES.map((s,k)=>`<li class="st ${k===p.process.key?"key":""}"><span class="ico">${ICONS[k]}</span>${k===p.process.key?`<span class="kbadge">Etapa clave</span>`:""}<span class="mono">${pad(k+1)}</span><b>${s}</b><p>${esc(p.process.notes[k])}</p></li>`).join("")}
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-dec">
+      <h2 class="blk-h mono" id="h-dec">03 · Decisiones de diseño · <b>¿Qué decidí y por qué?</b></h2>
+      <div class="dec">
+        ${p.decisions.map((d,k)=>`<div class="dec-i"><div class="stage">${media(d.screen, p.accent)}</div><div class="dec-t"><span class="mono">Decisión ${pad(k+1)}</span><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p><p class="why">${esc(d.why)}</p></div></div>`).join("")}
+      </div>
+    </section>
+
+    ${p.ai?`<section class="cs-ai" aria-labelledby="h-ai"><div><span class="mono">✦ Dónde usé IA</span><h2 id="h-ai">${esc(p.ai.title)}</h2></div><ul>${p.ai.items.map(([t,d])=>`<li><span><b>${esc(t)}.</b> ${esc(d)}</span></li>`).join("")}</ul></section>`:""}
+
+    <section class="res" aria-labelledby="h-res">
+      <div class="res-top mono"><span id="h-res">${p.ai?"05":"04"} · Resultados</span><span>${esc(p.company)}</span></div>
+      <div class="res-grid">${p.results.map(([n,d])=>`<div class="res-m"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join("")}</div>
+      ${p.extras?.length?`<div class="res-x">${p.extras.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+    </section>
+
+    <section aria-labelledby="h-learn">
+      <h2 class="blk-h mono" id="h-learn">${p.ai?"06":"05"} · Aprendizajes · <b>¿Qué me llevo?</b></h2>
+      <div class="learn">${p.learnings.map(([t,d],k)=>`<div><span class="mono">${pad(k+1)}</span><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div>
+    </section>
+
+    ${nextBtn(next)}
+  </article>`;
+}
+
+function openCase(id, push=true){
+  const i = PROJECTS.findIndex(p=>p.id===id);
+  if(i<0) return;
+  if(!cs.classList.contains("open")) lastFocus = document.activeElement;
+  csMode = "visual";
+  renderCase(i);
+  cs.hidden = false; cs.classList.add("open"); cs.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.setProperty("--cursor", PROJECTS[i].accent);
+  if(push && location.hash !== "#"+id){ try{ history.pushState(null,"","#"+id); }catch{ location.hash = id; } }
+  requestAnimationFrame(()=>$("#csTitle").focus({preventScroll:true}));
+}
+function closeCase(push=true){
+  if(!cs.classList.contains("open")) return;
+  cs.classList.remove("open"); cs.hidden = true; cs.innerHTML = "";
+  document.body.style.overflow = "";
+  document.documentElement.style.removeProperty("--cursor");
+  if(push){ try{ history.pushState(null,"","#trabajo"); }catch{} }
+  (lastFocus && document.contains(lastFocus) ? lastFocus : $("#grid .pcard"))?.focus({preventScroll:false});
+}
+
+grid.addEventListener("click", e=>{ const c = e.target.closest(".pcard"); if(!c) return; e.preventDefault(); openCase(c.dataset.id); });
+cs.addEventListener("click", e=>{
+  if(e.target.closest("[data-close]")) closeCase();
+  const n = e.target.closest("[data-next]"); if(n) openCase(n.dataset.next);
+});
+cs.addEventListener("keydown", e=>{
+  if(e.key==="Escape"){ e.preventDefault(); closeCase(); return; }
+  if(e.key!=="Tab") return;
+  const f = $$('button,a[href],[tabindex]:not([tabindex="-1"])', cs).filter(el=>el.offsetParent!==null);
+  if(!f.length) return;
+  const first=f[0], last=f[f.length-1];
+  if(e.shiftKey && (document.activeElement===first || document.activeElement===$("#csTitle"))){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+});
+function routeHash(){
+  const h = location.hash.slice(1);
+  if(PROJECTS.some(p=>p.id===h)) openCase(h,false); else closeCase(false);
+}
+addEventListener("hashchange", routeHash);
+addEventListener("popstate", routeHash);
+routeHash();
+
+/* =========================================================
+   Scroll: reveals, palabras de transición, regla, nav activa
+   ========================================================= */
+if(!reduceMotion && "IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  $$(".rv").forEach(el=>{ if(el.getBoundingClientRect().top > innerHeight){ el.classList.add("pre"); io.observe(el); } });
+  const ioh = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.remove("pre-hl"); ioh.unobserve(en.target); } }), {rootMargin:"0px 0px -15% 0px"});
+  $$(".hl").forEach(el=>{ if(el.getBoundingClientRect().top > innerHeight*.85){ el.classList.add("pre-hl"); ioh.observe(el); } });
+}
+
+const secs = $$("[data-sec]");
+const navLinks = $$(".nav-links a");
+const rBar = $(".ruler-bar"), rNum = $("#rulerNum"), rName = $("#rulerName");
+let ticking = false;
+function onScroll(){
+  ticking = false;
+  const vh = innerHeight;
+  const max = document.documentElement.scrollHeight - vh;
+  rBar.style.setProperty("--sp", max>0 ? (scrollY/max).toFixed(3) : 0);
+  let cur = 0;
+  secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top < vh*0.4) cur = i; });
+  rNum.textContent = pad(cur+1); rName.textContent = secs[cur].dataset.sec;
+  const id = secs[cur].id;
+  navLinks.forEach(a=>a.setAttribute("aria-current", String(a.getAttribute("href")==="#"+id)));
+}
+addEventListener("scroll", ()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } }, {passive:true});
+addEventListener("resize", onScroll);
+onScroll();
+
+/* =========================================================
+   Cursor custom (solo puntero fino y sin reduced-motion)
+   ========================================================= */
+if(matchMedia("(pointer:fine)").matches && !reduceMotion){
+  const cur = $(".cursor");
+  document.documentElement.classList.add("has-cursor");
+  let x=-100,y=-100,cx=-100,cy=-100;
+  addEventListener("mousemove", e=>{ x=e.clientX; y=e.clientY; }, {passive:true});
+  (function loop(){ cx += (x-cx)*.22; cy += (y-cy)*.22; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+  document.addEventListener("mouseover", e=>{
+    const card = e.target.closest(".pcard");
+    const click = e.target.closest("a,button,[role=button]");
+    cur.classList.toggle("big", !!click);
+    cur.classList.toggle("label", !!card);
+    if(card) cur.style.setProperty("--cursor", card.style.getPropertyValue("--a"));
+    else cur.style.removeProperty("--cursor");
+  });
+  document.addEventListener("mouseleave", ()=>{ x=y=-100; });
+}
+</script>
+</body>
+</html>
