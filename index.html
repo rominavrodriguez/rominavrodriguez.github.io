@@ -949,6 +949,7 @@ main#main .btn:hover,.nav .btn:hover,.sheet .btn:hover{border-color:var(--lime);
 }
 #cs:has(.sv) .cs-head{background:linear-gradient(135deg,#FFF4F4 0%,#FDE6E6 100%)!important;border-color:#F6CFCF!important}
 #cs:has(.sv) .cs-head::before,#cs:has(.sv) .cs-head::after{display:none}
+@media (min-width:901px){#experiencia .edu-list{grid-template-columns:repeat(3,1fr)!important;align-items:stretch}#experiencia .edu-item{align-content:start}}
 /* PAGOSCSS:end */
 @media (min-width:901px){
 #trabajo .pcard[data-id="pago-servicios"]{grid-column:span 4}
@@ -1126,6 +1127,7 @@ const EXPERIENCE = [
 ];
 
 const EDUCATION = [
+  { meta:"En curso", title:"AI aplicada", place:"UTN / UBA" },
   { meta:"Graduada", title:"Diseño gráfico", place:"UBA / FADU" },
   { meta:"2020", title:"Diseño UX/UI", place:"Digital House" }
 ];
